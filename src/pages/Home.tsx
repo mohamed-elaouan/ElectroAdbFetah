@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import {
+  Boxes,
+  ClipboardCheck,
+  Store,
   Headset,
   HousePlug,
   LayoutGrid,
@@ -23,9 +26,14 @@ export function BoardCard() {
         <Microchip />
         <h2>{t.motherboards}</h2>
         <p>{t.boardInfo}</p>
-        <Link className="text-link" to="/products?category=motherboards">
-          {t.viewCategory}
-        </Link>
+        <div className="flex flex-wrap gap-x-5 gap-y-3">
+          <Link className="text-link" to="/products?category=motherboards">
+            {t.viewCategory}
+          </Link>
+          <Link className="text-link" to="/products?category=motherboards&brand=Samsung">
+            {t.samsungBoards}
+          </Link>
+        </div>
       </div>
     </article>
   )
@@ -52,6 +60,35 @@ export function Help() {
     </div>
   )
 }
+function OrderServices() {
+  const { t } = useLang()
+  const services = [
+    { icon: Boxes, title: t.bulk, text: t.bulkText, path: '/products' },
+    { icon: ClipboardCheck, title: t.payment, text: t.paymentText, path: '/delivery#payment' },
+    { icon: Store, title: t.pickup, text: t.pickupText, path: '/delivery#pickup' },
+  ]
+  return (
+    <section className="orders">
+      <div className="section-heading">
+        <h2>{t.servicesTitle}</h2>
+      </div>
+      <div className="grid gap-6 lg:grid-cols-3">
+        {services.map(({ icon: Icon, title, text, path }) => (
+          <article key={path}>
+            <h3>
+              <Icon size={25} />
+              <Link className="text-link" to={path}>
+                {title}
+              </Link>
+            </h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
   const { t, lang } = useLang()
   const benefits = [
@@ -62,7 +99,7 @@ export default function Home() {
   ]
   return (
     <>
-      <Meta title={t.parts + ' ' + t.headline} description={t.intro} />
+      <Meta title={t.boardTitle + ' ' + t.homeSecond} description={t.intro} />
       <section className="hero">
         <img className="hero-photo" src="/images/board.webp" fetchPriority="high" alt="" />
         <div className="wrap">
@@ -72,8 +109,7 @@ export default function Home() {
               {t.location}
             </div>
             <h1>
-              {t.parts}
-              <span>{t.headline}</span>
+              {t.boardTitle} <span>{t.homeSecond}</span>
             </h1>
             <p>{t.intro}</p>
             <div className="actions">
@@ -126,6 +162,7 @@ export default function Home() {
           title={t.latest}
           items={filterProducts(items, new URLSearchParams(), lang).slice(0, 4)}
         />
+        <OrderServices />
       </div>
       <section className="why">
         <div className="wrap duo">

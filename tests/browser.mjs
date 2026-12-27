@@ -65,6 +65,36 @@ try {
         )
         if (overflow > 1) errors.push([lang, path, width, overflow])
       }
+      if (path === '') {
+        assert.equal(await page.title(), copy.boardTitle + ' ' + copy.homeSecond + ' | ElectroFetah')
+        assert.ok((await page.locator('.orders').innerText()).includes(copy.pickup))
+        await page.locator('a[href="/delivery#pickup"]').click()
+        await page.locator('#pickup').waitFor()
+        assert.equal(await page.locator('#pickup').innerText(), copy.pickup)
+        assert.equal(await page.locator('#payment').innerText(), copy.payment)
+      }
+      if (path === 'categories') {
+        await page.locator('a[href*="brand=Samsung"]').click()
+        await page.locator('.board-request').waitFor()
+        assert.equal(await page.locator('.board-request h2').innerText(), copy.samsungBoards)
+        assert.equal(await page.locator('.product').count(), 0)
+        const fields = page.locator('.board-request input')
+        for (const [i, value] of ['TV-SAMPLE', 'TEST & REF', '4', 'Beni Mellal'].entries())
+          await fields.nth(i).fill(value)
+        const draft = new URL(await page.locator('.board-request a').getAttribute('href'))
+        assert.equal(draft.pathname, '/212693401444')
+        for (const field of [
+          copy.boardMessage,
+          'Samsung',
+          'TV-SAMPLE',
+          'TEST & REF',
+          copy.quantity + ': 4',
+          'Beni Mellal',
+        ])
+          assert.ok(draft.searchParams.get('text').includes(field))
+        await page.setViewportSize({ width: 320, height: 780 })
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+      }
       if (path === 'faq') {
         await page.locator('summary').first().click()
         assert.equal(await page.locator('details[open]').count(), 1)

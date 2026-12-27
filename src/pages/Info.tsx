@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { ChevronDown, Truck, ClipboardCheck } from 'lucide-react'
 import { business } from '../domain'
 import { useLang } from '../i18n'
@@ -5,6 +7,12 @@ import { BusinessInfo, Chat, PageTitle } from '../components/Shared'
 
 export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 'returns' | 'delivery' }) {
   const { t } = useLang()
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (page === 'delivery' && ['#pickup', '#payment'].includes(hash)) {
+      document.getElementById(hash.slice(1))?.scrollIntoView()
+    }
+  }, [page, hash])
   const copy = {
     about: t.aboutText,
     contact: t.contactText,
@@ -14,7 +22,10 @@ export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 're
   }
   const questions = [
     [t.qModel, t.helpText],
-    [t.qOrder, t.requestHint],
+    [t.qMatch, t.matchText],
+    [t.qOrder, t.bulkText],
+    [t.qPayment, t.paymentText],
+    [t.qPickup, t.pickupText],
     [t.qVisit, t.confirm],
     [t.qDelivery, t.shippingText],
     [t.qReturn, t.returnsText],
@@ -44,7 +55,20 @@ export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 're
               {(page === 'delivery' || page === 'returns') && (
                 <Icon className="mb-6 text-amber-700" size={44} />
               )}
+              {page === 'delivery' && <h2 className="mb-3">{t.truck}</h2>}
               <p>{copy[page]}</p>
+              {page === 'delivery' && (
+                <>
+                  <h2 className="mt-8 mb-3" id="pickup">
+                    {t.pickup}
+                  </h2>
+                  <p>{t.pickupText}</p>
+                  <h2 className="mt-8 mb-3" id="payment">
+                    {t.payment}
+                  </h2>
+                  <p>{t.paymentText}</p>
+                </>
+              )}
             </>
           )}
           <div className="mt-7">

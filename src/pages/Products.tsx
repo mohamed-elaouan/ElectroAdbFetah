@@ -63,11 +63,73 @@ export function ProductGrid({ items, title }: { items: Product[]; title?: string
     </section>
   )
 }
+function BoardInquiry({ brand, query }: { brand: string; query: string }) {
+  const { t } = useLang()
+  const [model, setModel] = useState('')
+  const [reference, setReference] = useState(query)
+  const [quantity, setQuantity] = useState('1')
+  const [city, setCity] = useState('')
+  const message = [
+    t.boardMessage,
+    brand && t.brand + ': ' + brand,
+    model.trim() && t.model + ': ' + model.trim(),
+    reference.trim() && t.reference + ': ' + reference.trim(),
+    t.quantity + ': ' + (quantity || '1'),
+    city.trim() && t.city + ': ' + city.trim(),
+  ]
+    .filter(Boolean)
+    .join('\n')
+  return (
+    <section className="panel board-request">
+      <div>
+        <h2>{brand === 'Samsung' ? t.samsungBoards : t.boardRequest}</h2>
+        <p>{t.boardHint}</p>
+        <div className="field-grid">
+          <label>
+            <span>{t.model}</span>
+            <input dir="auto" maxLength={90} value={model} onChange={(e) => setModel(e.target.value)} />
+          </label>
+          <label>
+            <span>{t.reference}</span>
+            <input
+              dir="auto"
+              maxLength={100}
+              value={reference}
+              onChange={(e) => setReference(e.target.value)}
+            />
+          </label>
+          <label>
+            <span>{t.quantity}</span>
+            <input
+              type="number"
+              min="1"
+              step="1"
+              value={quantity}
+              onBlur={() => {
+                if (!quantity) setQuantity('1')
+              }}
+              onChange={(e) => {
+                if (!e.target.value || e.target.validity.valid) setQuantity(e.target.value)
+              }}
+            />
+          </label>
+          <label>
+            <span>{t.city}</span>
+            <input maxLength={90} value={city} onChange={(e) => setCity(e.target.value)} />
+          </label>
+        </div>
+        <Chat message={message}>{t.ask}</Chat>
+      </div>
+      <img src="/images/board.webp" alt="" />
+    </section>
+  )
+}
+
 export function Products() {
   const { t, lang } = useLang(),
     [params, setParams] = useSearchParams()
   const results = filterProducts(items, params, lang)
-  const brands = [...new Set(items.map((p) => p.brand))].sort()
+  const brands = [...new Set(['Samsung', ...items.map((p) => p.brand)])].sort()
   function filter(key: string, label: string, options: string[][]) {
     return (
       <label className="select">
@@ -91,6 +153,8 @@ export function Products() {
       </label>
     )
   }
+  const boards = params.get('category') === 'motherboards' || params.get('brand') === 'Samsung'
+  const showBoards = boards || (!items.length && !params.get('q'))
   const message = [
     t.inquiry,
     params.get('category') === 'motherboards' ? t.motherboards : '',
@@ -101,7 +165,7 @@ export function Products() {
     .join('\n')
   return (
     <>
-      <PageTitle title={t.products} />
+      <PageTitle title={boards ? t.boardTitle : t.products} />
       <div className="wrap section">
         <div className="filters">
           <SearchBar inline />
@@ -124,12 +188,25 @@ export function Products() {
         {results.length ? (
           <ProductGrid items={results} />
         ) : (
-          <div className="empty" aria-live="polite">
-            <PackageSearch size={56} strokeWidth={1.45} />
-            <h2>{params.get('q') || items.length ? t.noResults : t.empty}</h2>
-            <p>{t.requestHint}</p>
-            <Chat message={message}>{t.ask}</Chat>
-          </div>
+          <>
+            <div className="empty" aria-live="polite">
+              <PackageSearch size={56} strokeWidth={1.45} />
+              <h2>{params.get('q') || items.length ? t.noResults : t.empty}</h2>
+              {!showBoards && (
+                <>
+                  <p>{t.requestHint}</p>
+                  <Chat message={message}>{t.ask}</Chat>
+                </>
+              )}
+            </div>
+            {showBoards && (
+              <BoardInquiry
+                key={params.get('q') || ''}
+                brand={params.get('brand') || ''}
+                query={params.get('q') || ''}
+              />
+            )}
+          </>
         )}
       </div>
     </>

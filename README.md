@@ -15,3 +15,7 @@ Run `npm run build` for type checking and production output in `dist/`. Run `npm
 - Inventory starts empty. Add verified motherboard entries to `src/products.json` using the Product type in `src/domain.ts`. Store corresponding photographs under `public/images/`. The two existing editorial images illustrate the business and service.
 - Use unique lowercase URL slugs with hyphens, a source reference, a verified brand and part number, and a YYYY-MM-DD listing date in `added`. Supply localized names and descriptions for ar, fr and en. Use null for unconfirmed price or availability. Omit undocumented specifications. Keep source references free of private data because the inventory ships to browsers.
 - Mark selected items with `featured`. The homepage derives the newest items from listing dates. Rebuild and deploy after inventory changes. No stock synchronization runs in the background.
+
+## Reference catalog
+
+The extraction snapshot in [data/reference.json](data/reference.json) records both motherboard collections, their source URLs and the service topics. Neither collection had product records or motherboard photographs on the review date. Samsung is a category for inquiries only. The storefront uses the shop's contact details and confirms terms on WhatsApp. The extracted reference file stays outside the public build.

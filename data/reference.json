@@ -1,0 +1,48 @@
+{
+  "checked": "2026-12-27",
+  "catalog": "https://www.electrolembarki.ma/collections/all",
+  "listingsChecked": 103,
+  "categories": [
+    {
+      "title": "carte mere",
+      "source": "https://www.electrolembarki.ma/collections/carte-mere",
+      "products": []
+    },
+    {
+      "title": "cart mere samsung",
+      "brand": "Samsung",
+      "source": "https://www.electrolembarki.ma/collections/cart-mere-samsung",
+      "products": []
+    }
+  ],
+  "services": [
+    {
+      "source": "https://www.electrolembarki.ma/",
+      "topics": ["Retail and wholesale parts requests", "Technical support on WhatsApp"]
+    },
+    {
+      "source": "https://www.electrolembarki.ma/pages/faq",
+      "topics": ["Check the part reference and photos for compatibility"]
+    },
+    {
+      "source": "https://www.electrolembarki.ma/pages/how-to-pay",
+      "topics": [
+        "Send quantity and city in WhatsApp",
+        "Confirm stock and total before payment",
+        "Money transfer instructions after confirmation"
+      ]
+    },
+    {
+      "source": "https://www.electrolembarki.ma/pages/shipping-delivery",
+      "topics": ["Check shipping cost and timing by city"]
+    },
+    {
+      "source": "https://www.electrolembarki.ma/pages/contact-us",
+      "topics": ["Local pickup by appointment in Beni Mellal"]
+    },
+    {
+      "source": "https://www.electrolembarki.ma/pages/return-policy",
+      "topics": ["Report defects with reference, proof of purchase, photos and description"]
+    }
+  ]
+}
