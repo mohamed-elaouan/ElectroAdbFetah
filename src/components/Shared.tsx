@@ -139,3 +139,18 @@ export function StorePhoto() {
     </a>
   )
 }
+
+export function StoreMap() {
+  const { t, lang } = useLang()
+  const params = new URLSearchParams({ q: business.coordinates, hl: lang, z: '17', output: 'embed' })
+  return (
+    <iframe
+      className="store-map"
+      title={t.store + ' · Google Maps'}
+      loading="lazy"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+      src={'https://www.google.com/maps?' + params.toString()}
+    />
+  )
+}

@@ -12,6 +12,10 @@ const errors = []
 try {
   const page = await browser.newPage()
   page.setDefaultTimeout(5000)
+  // Keep third-party tile requests out of the repeatable suite.
+  await page.route('https://www.google.com/maps?**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }),
+  )
   page.on('pageerror', (e) => errors.push(e.message))
   await page.addInitScript(() => {
     window.open = (url) => {
@@ -71,6 +75,13 @@ try {
         if (overflow > 1) errors.push([lang, path, width, overflow])
       }
       if (['', 'about', 'contact'].includes(path)) {
+        const frame = page.locator('.store-map')
+        const src = new URL(await frame.getAttribute('src'))
+        assert.equal(src.origin, 'https://www.google.com')
+        assert.equal(src.searchParams.get('q'), '32.3384113,-6.3552824')
+        assert.equal(src.searchParams.get('hl'), lang)
+        assert.equal(src.searchParams.get('output'), 'embed')
+        assert.ok(await frame.isVisible())
         assert.equal(await page.locator('.store-photo').getAttribute('href'), pin)
         assert.equal(await page.locator('.store-photo img').evaluate((img) => img.naturalWidth), 1493)
       }
@@ -93,6 +104,11 @@ try {
         }
       }
       if (path === '') {
+        assert.equal(await page.locator('nav a.active').getAttribute('href'), '/')
+        await page.locator('.search-toggle').click()
+        assert.ok(await page.locator('.head input').evaluate((el) => document.activeElement === el))
+        await page.keyboard.press('Escape')
+        assert.ok(await page.locator('.head input').isHidden())
         assert.equal(await page.locator('.brand-links a').count(), 6)
         assert.equal(await page.locator('.product .sample-tag').count(), 6)
         assert.equal(await page.title(), copy.boardTitle + ' ' + copy.homeSecond + ' | ElectroFetah')
@@ -105,7 +121,7 @@ try {
       if (path === 'categories') {
         await page.locator('.brand-links a[href*="brand=Samsung"]').click()
         await page.locator('.product[href="/products/demo-samsung-55"]').waitFor()
-        await page.waitForFunction(() => document.querySelectorAll(".product").length === 1)
+        await page.waitForFunction(() => document.querySelectorAll('.product').length === 1)
         assert.equal(await page.locator('.product').count(), 1)
         await page.goto(origin + 'categories')
         await page.locator('.board a[href*="brand=Samsung"]').click()
@@ -157,8 +173,12 @@ try {
     }
     await page.setViewportSize({ width: 375, height: 800 })
     await page.locator('.hamburger').click()
+    await page.keyboard.press('Escape')
+    assert.ok(await page.locator('nav').isHidden())
+    await page.locator('.hamburger').click()
     await page.locator('nav a[href="/products"]').click()
     await page.locator('.filters').waitFor()
+    await page.locator('.search-toggle').click()
     await page.locator('.head input').fill('Ask & check+')
     await page.locator('.head input').press('Enter')
     await page.locator('.empty h2').getByText(copy.noResults).waitFor()

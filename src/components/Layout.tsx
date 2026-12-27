@@ -1,6 +1,18 @@
 import { useLayoutEffect, useRef, useState, useEffect, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ChevronDown, Globe2, Menu, X } from 'lucide-react'
+import {
+  ChevronDown,
+  Globe2,
+  Menu,
+  X,
+  House,
+  ShoppingBag,
+  Wrench,
+  Info,
+  MapPin,
+  Search,
+  LayoutGrid,
+} from 'lucide-react'
 import { languages, business, whatsapp, type Lang } from '../domain'
 import { useLang } from '../i18n'
 import { SearchBar, WhatsAppIcon, BusinessInfo } from './Shared'
@@ -19,19 +31,26 @@ function Logo() {
 export default function Layout({ children }: { children: ReactNode }) {
   const { lang, t, select } = useLang(),
     loc = useLocation()
-  const [open, setOpen] = useState(false)
+  const [panel, setPanel] = useState<'menu' | 'search' | null>(null)
+  const open = panel === 'menu'
+  const searching = panel === 'search'
+  const searchButton = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null),
     toggle = useRef<HTMLButtonElement>(null)
   const floating = useRef<HTMLAnchorElement>(null)
   const nav = [
-    ['/', t.home],
-    ['/products', t.products],
-    ['/home-repair', t.repair],
-    ['/about', t.about],
-    ['/contact', t.contact],
+    { path: '/', label: t.home, icon: House },
+    { path: '/products', label: t.products, icon: ShoppingBag },
+    { path: '/categories', label: t.categories, icon: LayoutGrid },
+    { path: '/home-repair', label: t.repair, icon: Wrench },
+    { path: '/about', label: t.about, icon: Info },
+    { path: '/contact', label: t.contact, icon: MapPin },
   ]
   useLayoutEffect(() => {
-    setOpen(false)
+    if (searching) header.current?.querySelector<HTMLInputElement>('input[type=search]')?.focus()
+  }, [searching])
+  useLayoutEffect(() => {
+    setPanel(null)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [loc.key])
   useEffect(() => {
@@ -51,7 +70,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               (el) =>
                 el !== button &&
                 !button.contains(el) &&
-                !!el.closest('a,button,input,textarea,select,summary,.error'),
+                !!el.closest('a,button,input,textarea,select,summary,iframe,.error'),
             ),
         ),
       )
@@ -62,10 +81,14 @@ export default function Layout({ children }: { children: ReactNode }) {
     window.addEventListener('resize', avoidOverlap)
     avoidOverlap()
     const blur = (e: PointerEvent) => {
-      if (!header.current?.contains(e.target as Node)) setOpen(false)
+      if (!header.current?.contains(e.target as Node)) setPanel(null)
     }
+    const desktop = window.matchMedia('(min-width: 1101px)')
+    const resetMenu = () => setPanel(null)
+    desktop.addEventListener('change', resetMenu)
     document.addEventListener('pointerdown', blur)
     return () => {
+      desktop.removeEventListener('change', resetMenu)
       observer.disconnect()
       window.removeEventListener('scroll', avoidOverlap)
       window.removeEventListener('resize', avoidOverlap)
@@ -79,10 +102,14 @@ export default function Layout({ children }: { children: ReactNode }) {
       </a>
       <header
         ref={header}
+        onBlur={(e) => {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPanel(null)
+        }}
         onKeyDown={(e) => {
-          if (open && e.key === 'Escape') {
-            setOpen(false)
-            toggle.current?.focus()
+          if (panel && e.key === 'Escape') {
+            setPanel(null)
+            const trigger = searching ? searchButton : toggle
+            trigger.current?.focus()
           }
         }}
       >
@@ -94,40 +121,57 @@ export default function Layout({ children }: { children: ReactNode }) {
             aria-label={t.menu}
             aria-expanded={open}
             aria-controls="nav"
-            onClick={() => setOpen(!open)}
+            onClick={() => setPanel(open ? null : 'menu')}
           >
             {open ? <X /> : <Menu />}
           </button>
-          <nav id="nav" className={open ? 'show' : ''}>
-            {nav.map(([path, label]) => (
-              <NavLink key={path} to={path} onClick={() => setOpen(false)}>
+          <nav id="nav" aria-label={t.menu} className={open ? 'show' : ''}>
+            {nav.map(({ path, label, icon: Icon }) => (
+              <NavLink key={path} to={path} onClick={() => setPanel(null)}>
+                <Icon size={18} strokeWidth={1.85} aria-hidden="true" />
                 {label}
               </NavLink>
             ))}
-            <Link className="small-link" to="/categories">
-              {t.categories}
-            </Link>
           </nav>
-          <SearchBar />
-          <label className="language">
-            <Globe2 size={19} />
-            <span lang={lang}>{languages[lang]}</span>
-            <ChevronDown size={15} />
-            <select
-              aria-label={t.language}
-              value={lang}
-              onChange={(e) => {
-                select(e.target.value as Lang)
-                setOpen(false)
-              }}
+          <div className="tools">
+            <button
+              className="search-toggle"
+              ref={searchButton}
+              aria-label={t.search}
+              aria-expanded={searching}
+              aria-controls="shop-search"
+              onClick={() => setPanel(searching ? null : 'search')}
             >
-              {Object.entries(languages).map(([key, value]) => (
-                <option key={key} value={key} lang={key}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </label>
+              {searching ? <X size={21} /> : <Search size={21} />}
+            </button>
+            <div id="shop-search" hidden={!searching}>
+              <SearchBar />
+              <div className="shortcuts">
+                <Link to="/products?category=televisions">{t.televisions}</Link>
+                <Link to="/products?category=motherboards">{t.motherboards}</Link>
+              </div>
+            </div>
+            <label className="language">
+              <Globe2 size={19} />
+              <span lang={lang}>{languages[lang]}</span>
+              <b aria-hidden="true">{lang.toUpperCase()}</b>
+              <ChevronDown size={15} />
+              <select
+                aria-label={t.language}
+                value={lang}
+                onChange={(e) => {
+                  select(e.target.value as Lang)
+                  setPanel(null)
+                }}
+              >
+                {Object.entries(languages).map(([key, value]) => (
+                  <option key={key} value={key} lang={key}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
@@ -148,7 +192,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
             <div>
               <h3>{t.links}</h3>
-              {[nav[1], ['/categories', t.categories], ...nav.slice(2)].map(([path, label]) => (
+              {nav.slice(1).map(({ path, label }) => (
                 <Link key={path} to={path}>
                   {label}
                 </Link>

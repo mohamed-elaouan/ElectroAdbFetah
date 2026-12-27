@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { ChevronDown, Truck, ClipboardCheck } from 'lucide-react'
 import { business } from '../domain'
 import { useLang } from '../i18n'
-import { BusinessInfo, Chat, PageTitle, StorePhoto } from '../components/Shared'
+import { BusinessInfo, Chat, PageTitle, StorePhoto, StoreMap } from '../components/Shared'
 
 export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 'returns' | 'delivery' }) {
   const { t } = useLang()
@@ -81,6 +81,7 @@ export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 're
           </div>
         </article>
         <aside className="panel">
+          {(page === 'about' || page === 'contact') && <StoreMap />}
           <BusinessInfo />
           <h3 className="mt-6">{t.wa}</h3>
           <bdi dir="ltr">{business.display}</bdi>

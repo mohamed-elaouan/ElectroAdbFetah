@@ -13,7 +13,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { useLang } from '../i18n'
-import { Chat, Meta, PageTitle, StorePhoto, BusinessInfo } from '../components/Shared'
+import { Chat, Meta, PageTitle, StorePhoto, StoreMap, BusinessInfo } from '../components/Shared'
 import { ProductGrid, BrandDirectory } from './Products'
 import { items, examples } from '../catalog'
 import { filterProducts } from '../domain'
@@ -172,11 +172,14 @@ export default function Home() {
         <OrderServices />
       </div>
       <section className="wrap store-visit">
-        <StorePhoto />
-        <div>
+        <div className="section-heading">
           <h2>{t.store}</h2>
-          <BusinessInfo />
         </div>
+        <div className="store-media">
+          <StorePhoto />
+          <StoreMap />
+        </div>
+        <BusinessInfo />
       </section>
       <section className="why">
         <div className="wrap duo">

@@ -4,6 +4,7 @@ type LocalText = Record<Lang, string>
 export const business = {
   phone: '212693401444',
   map: 'https://maps.app.goo.gl/rqGY6bpxyzchVYwA9',
+  coordinates: '32.3384113,-6.3552824',
   display: '+212 693 401 444',
   hours: '09:00–20:00',
   zone: 'Africa/Casablanca',
