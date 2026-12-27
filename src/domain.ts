@@ -3,6 +3,7 @@ export type Lang = keyof typeof languages
 type LocalText = Record<Lang, string>
 export const business = {
   phone: '212693401444',
+  map: 'https://maps.app.goo.gl/rqGY6bpxyzchVYwA9',
   display: '+212 693 401 444',
   hours: '09:00–20:00',
   zone: 'Africa/Casablanca',
@@ -12,8 +13,9 @@ export const business = {
     en: 'Rue Al Baroudi, Beni Mellal, Morocco',
   },
 }
-export const categories = ['motherboards'] as const
+export const categories = ['televisions', 'motherboards'] as const
 export interface Product {
+  example?: boolean
   slug: string
   category: (typeof categories)[number]
   name: LocalText
@@ -49,6 +51,7 @@ export function filterProducts(items: Product[], params: URLSearchParams, lang: 
         [
           p.brand,
           p.reference,
+          ...(p.specifications?.flatMap((s) => Object.values(s.value)) || []),
           ...Object.values(p.name),
           p.name[lang] + ' ' + p.brand + ' ' + p.reference,
         ].some((field) => normalize(field).includes(q)),

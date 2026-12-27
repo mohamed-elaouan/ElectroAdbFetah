@@ -13,8 +13,9 @@ import {
   Wrench,
 } from 'lucide-react'
 import { useLang } from '../i18n'
-import { Chat, Meta, PageTitle } from '../components/Shared'
-import { ProductGrid, items } from './Products'
+import { Chat, Meta, PageTitle, StorePhoto, BusinessInfo } from '../components/Shared'
+import { ProductGrid, BrandDirectory } from './Products'
+import { items, examples } from '../catalog'
 import { filterProducts } from '../domain'
 
 export function BoardCard() {
@@ -43,9 +44,13 @@ export function Categories() {
   return (
     <>
       <PageTitle title={t.categories} />
-      <div className="wrap section duo">
-        <BoardCard />
-        <Help />
+      <div className="wrap section">
+        <BrandDirectory />
+        <div className="duo">
+          <BoardCard />
+          <Help />
+        </div>
+        <ProductGrid title={t.sampleTVs} items={examples} />
       </div>
     </>
   )
@@ -92,7 +97,7 @@ function OrderServices() {
 export default function Home() {
   const { t, lang } = useLang()
   const benefits = [
-    { icon: ScanSearch, title: t.match, text: t.matchHint, path: '/products' },
+    { icon: ScanSearch, title: t.match, text: t.matchHint, path: '/products?category=motherboards' },
     { icon: HousePlug, title: t.expert, text: t.area, path: '/home-repair' },
     { icon: Truck, title: t.truck, text: t.truckHint, path: '/delivery' },
     { icon: Headset, title: t.support, text: t.supportHint, path: '/contact' },
@@ -139,7 +144,9 @@ export default function Home() {
         </div>
       </div>
       <div className="wrap section">
-        <div className="section-heading">
+        <BrandDirectory />
+        <ProductGrid title={t.sampleTVs} items={examples} />
+        <div className="section-heading mt-14">
           <h2>{t.discover}</h2>
           <Link to="/categories">{t.categories}</Link>
         </div>
@@ -164,6 +171,13 @@ export default function Home() {
         />
         <OrderServices />
       </div>
+      <section className="wrap store-visit">
+        <StorePhoto />
+        <div>
+          <h2>{t.store}</h2>
+          <BusinessInfo />
+        </div>
+      </section>
       <section className="why">
         <div className="wrap duo">
           <div>

@@ -6,6 +6,8 @@ const server = await createServer({ server: { host: '127.0.0.1', port: 5193 } })
 await server.listen()
 const origin = server.resolvedUrls.local[0]
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
+const pin = 'https://maps.app.goo.gl/rqGY6bpxyzchVYwA9'
+const examples = JSON.parse(readFileSync('src/sample-tvs.json', 'utf8'))
 const errors = []
 try {
   const page = await browser.newPage()
@@ -47,7 +49,10 @@ try {
         urls.every(
           (h) =>
             h &&
-            (h.startsWith('/') || h.startsWith('#') || h.startsWith('https://wa.me/212693401444?text=')),
+            (h === pin ||
+              h.startsWith('/') ||
+              h.startsWith('#') ||
+              h.startsWith('https://wa.me/212693401444?text=')),
         ),
       )
       await page.evaluate(() =>
@@ -65,7 +70,31 @@ try {
         )
         if (overflow > 1) errors.push([lang, path, width, overflow])
       }
+      if (['', 'about', 'contact'].includes(path)) {
+        assert.equal(await page.locator('.store-photo').getAttribute('href'), pin)
+        assert.equal(await page.locator('.store-photo img').evaluate((img) => img.naturalWidth), 1493)
+      }
+      if (path === 'products') {
+        assert.equal(await page.locator('.product .sample-tag').count(), examples.length)
+        await page.locator('.filters select').last().selectOption('asc')
+        await page.waitForFunction(
+          () => document.querySelector('.product')?.getAttribute('href') === '/products/demo-mgs-32',
+        )
+        for (const tv of examples) {
+          await page.goto(origin + 'products/' + tv.slug)
+          await page.locator('.detail').waitFor()
+          assert.equal(await page.locator('.detail .sample-tag').innerText(), copy.examplePrice)
+          const message = new URL(await page.locator('.detail a').getAttribute('href')).searchParams.get(
+            'text',
+          )
+          assert.ok(message.includes(copy.tvMessage) && message.includes(tv.brand))
+          assert.ok(!message.includes(String(tv.priceMAD)))
+          await page.locator('.gallery img').evaluate((img) => img.decode())
+        }
+      }
       if (path === '') {
+        assert.equal(await page.locator('.brand-links a').count(), 6)
+        assert.equal(await page.locator('.product .sample-tag').count(), 6)
         assert.equal(await page.title(), copy.boardTitle + ' ' + copy.homeSecond + ' | ElectroFetah')
         assert.ok((await page.locator('.orders').innerText()).includes(copy.pickup))
         await page.locator('a[href="/delivery#pickup"]').click()
@@ -74,7 +103,12 @@ try {
         assert.equal(await page.locator('#payment').innerText(), copy.payment)
       }
       if (path === 'categories') {
-        await page.locator('a[href*="brand=Samsung"]').click()
+        await page.locator('.brand-links a[href*="brand=Samsung"]').click()
+        await page.locator('.product[href="/products/demo-samsung-55"]').waitFor()
+        await page.waitForFunction(() => document.querySelectorAll(".product").length === 1)
+        assert.equal(await page.locator('.product').count(), 1)
+        await page.goto(origin + 'categories')
+        await page.locator('.board a[href*="brand=Samsung"]').click()
         await page.locator('.board-request').waitFor()
         assert.equal(await page.locator('.board-request h2').innerText(), copy.samsungBoards)
         assert.equal(await page.locator('.product').count(), 0)

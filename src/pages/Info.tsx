@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { ChevronDown, Truck, ClipboardCheck } from 'lucide-react'
 import { business } from '../domain'
 import { useLang } from '../i18n'
-import { BusinessInfo, Chat, PageTitle } from '../components/Shared'
+import { BusinessInfo, Chat, PageTitle, StorePhoto } from '../components/Shared'
 
 export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 'returns' | 'delivery' }) {
   const { t } = useLang()
@@ -48,8 +48,10 @@ export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 're
             ))
           ) : (
             <>
-              {page === 'about' && (
-                <img className="rounded-2xl mb-7" src="/images/visit.webp" alt={t.service} />
+              {(page === 'about' || page === 'contact') && (
+                <div className="mb-7">
+                  <StorePhoto />
+                </div>
               )}
               {page === 'contact' && <h2 className="mb-4">ElectroFetah</h2>}
               {(page === 'delivery' || page === 'returns') && (
@@ -63,6 +65,9 @@ export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 're
                     {t.pickup}
                   </h2>
                   <p>{t.pickupText}</p>
+                  <a className="text-link" href={business.map} target="_blank" rel="noreferrer">
+                    {t.openMap}
+                  </a>
                   <h2 className="mt-8 mb-3" id="payment">
                     {t.payment}
                   </h2>

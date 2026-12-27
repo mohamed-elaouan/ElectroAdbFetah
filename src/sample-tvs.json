@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "demo-samsung-55",
+    "brand": "Samsung",
+    "inches": 55,
+    "resolution": "4K UHD",
+    "priceMAD": 4490,
+    "image": "/images/tv-0.webp"
+  },
+  {
+    "slug": "demo-lg-65",
+    "brand": "LG",
+    "inches": 65,
+    "resolution": "4K UHD",
+    "priceMAD": 6790,
+    "image": "/images/tv-1.webp"
+  },
+  {
+    "slug": "demo-tcl-50",
+    "brand": "TCL",
+    "inches": 50,
+    "resolution": "4K UHD",
+    "priceMAD": 3490,
+    "image": "/images/tv-2.webp"
+  },
+  {
+    "slug": "demo-vestel-43",
+    "brand": "Vestel",
+    "inches": 43,
+    "resolution": "Full HD",
+    "priceMAD": 2490,
+    "image": "/images/tv-3.webp"
+  },
+  {
+    "slug": "demo-vision-43",
+    "brand": "Vision",
+    "inches": 43,
+    "resolution": "Full HD",
+    "priceMAD": 2190,
+    "image": "/images/tv-4.webp"
+  },
+  {
+    "slug": "demo-mgs-32",
+    "brand": "MGS",
+    "inches": 32,
+    "resolution": "HD",
+    "priceMAD": 1490,
+    "image": "/images/tv-5.webp"
+  }
+]

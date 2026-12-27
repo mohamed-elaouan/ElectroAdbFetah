@@ -4,9 +4,26 @@ import { ChevronDown, PackageSearch, ImageOff } from 'lucide-react'
 import { categories, filterProducts, type Product } from '../domain'
 import { useLang } from '../i18n'
 import { Chat, PageTitle, SearchBar } from '../components/Shared'
-import inventory from '../products.json'
+import { brands, catalog } from '../catalog'
 
-export const items: Product[] = inventory as Product[]
+export function BrandDirectory() {
+  const { t } = useLang()
+  return (
+    <section className="directory">
+      <div className="section-heading">
+        <h2>{t.brandList}</h2>
+        <Link to="/products?category=televisions">{t.televisions}</Link>
+      </div>
+      <div className="brand-links">
+        {brands.map((brand) => (
+          <Link key={brand} to={'/products?brand=' + encodeURIComponent(brand)}>
+            {brand}
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 function Photo({ src, alt }: { src: string; alt: string }) {
   const { t } = useLang()
@@ -33,7 +50,15 @@ function Price({ item }: { item: Product }) {
               minimumFractionDigits: 0,
             }).format(item.priceMAD)}
       </strong>
-      <span>{item.available === null ? t.check : item.available ? t.available : t.unavailable}</span>
+      <span className={item.example ? 'sample-tag' : undefined}>
+        {item.example
+          ? t.examplePrice
+          : item.available === null
+            ? t.check
+            : item.available
+              ? t.available
+              : t.unavailable}
+      </span>
     </div>
   )
 }
@@ -43,16 +68,14 @@ export function ProductGrid({ items, title }: { items: Product[]; title?: string
   return (
     <section className="mt-10">
       {title && <h2 className="mb-6">{title}</h2>}
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => (
           <Link className="product panel" key={p.slug} to={'/products/' + p.slug}>
             <div className="photo">
               <Photo src={p.images[0]} alt={p.name[lang]} />
             </div>
             <p>
-              <bdi>
-                {p.brand} · {p.reference}
-              </bdi>
+              <bdi>{p.example ? p.specifications?.[1]?.value[lang] : p.brand + ' · ' + p.reference}</bdi>
             </p>
             <h3>{p.name[lang]}</h3>
             <Price item={p} />
@@ -128,8 +151,7 @@ function BoardInquiry({ brand, query }: { brand: string; query: string }) {
 export function Products() {
   const { t, lang } = useLang(),
     [params, setParams] = useSearchParams()
-  const results = filterProducts(items, params, lang)
-  const brands = [...new Set(['Samsung', ...items.map((p) => p.brand)])].sort()
+  const results = filterProducts(catalog, params, lang)
   function filter(key: string, label: string, options: string[][]) {
     return (
       <label className="select">
@@ -153,19 +175,14 @@ export function Products() {
       </label>
     )
   }
-  const boards = params.get('category') === 'motherboards' || params.get('brand') === 'Samsung'
-  const showBoards = boards || (!items.length && !params.get('q'))
-  const message = [
-    t.inquiry,
-    params.get('category') === 'motherboards' ? t.motherboards : '',
-    params.get('brand'),
-    params.get('q'),
-  ]
+  const boards = params.get('category') === 'motherboards'
+  const tvs = params.get('category') === 'televisions'
+  const message = [tvs ? t.tvMessage : t.inquiry, params.get('brand'), params.get('q')]
     .filter(Boolean)
     .join('\n')
   return (
     <>
-      <PageTitle title={boards ? t.boardTitle : t.products} />
+      <PageTitle title={boards ? t.boardTitle : tvs ? t.televisions : t.products} />
       <div className="wrap section">
         <div className="filters">
           <SearchBar inline />
@@ -186,20 +203,23 @@ export function Products() {
           </button>
         )}
         {results.length ? (
-          <ProductGrid items={results} />
+          <>
+            {results.some((p) => p.example) && <p className="sample-note">{t.sampleNote}</p>}
+            <ProductGrid items={results} />
+          </>
         ) : (
           <>
             <div className="empty" aria-live="polite">
               <PackageSearch size={56} strokeWidth={1.45} />
-              <h2>{params.get('q') || items.length ? t.noResults : t.empty}</h2>
-              {!showBoards && (
+              <h2>{params.get('q') || !boards ? t.noResults : t.empty}</h2>
+              {!boards && (
                 <>
-                  <p>{t.requestHint}</p>
-                  <Chat message={message}>{t.ask}</Chat>
+                  <p>{tvs ? t.sampleNote : t.requestHint}</p>
+                  <Chat message={message}>{tvs ? t.askTV : t.ask}</Chat>
                 </>
               )}
             </div>
-            {showBoards && (
+            {boards && (
               <BoardInquiry
                 key={params.get('q') || ''}
                 brand={params.get('brand') || ''}
@@ -229,14 +249,13 @@ export function Detail() {
     { slug } = useParams()
   const [index, setIndex] = useState(0),
     [quantity, setQuantity] = useState(1)
-  const product = items.find((p) => p.slug === slug)
+  const product = catalog.find((p) => p.slug === slug)
   if (!product) return <Missing />
   const name = product.name[lang]
   const message = [
-    t.inquiry,
+    product.example ? t.tvMessage : t.inquiry,
     name,
-    product.brand,
-    t.reference + ': ' + product.reference,
+    ...(product.example ? [] : [product.brand, t.reference + ': ' + product.reference]),
     t.quantity + ': ' + quantity,
     location.origin + '/products/' + slug,
   ].join('\n')
@@ -265,7 +284,14 @@ export function Detail() {
         </div>
         <div className="detail">
           <strong>
-            {product.brand} · {t.reference} <bdi>{product.reference}</bdi>
+            {product.brand} ·{' '}
+            {product.example ? (
+              t.televisions
+            ) : (
+              <>
+                {t.reference} <bdi>{product.reference}</bdi>
+              </>
+            )}
           </strong>
           <Price item={product} />
           <p>{product.description[lang]}</p>
@@ -291,7 +317,7 @@ export function Detail() {
               onChange={(e) => setQuantity(Math.max(1, Math.trunc(+e.target.value) || 1))}
             />
           </label>
-          <Chat message={message}>{t.askItem}</Chat>
+          <Chat message={message}>{product.example ? t.askTV : t.askItem}</Chat>
         </div>
       </div>
     </>

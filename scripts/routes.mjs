@@ -1,5 +1,6 @@
 import { mkdir, copyFile, readFile } from 'node:fs/promises'
 const items = JSON.parse(await readFile('src/products.json', 'utf8'))
+const demos = JSON.parse(await readFile('src/sample-tvs.json', 'utf8'))
 const pages = [
   'products',
   'categories',
@@ -9,7 +10,7 @@ const pages = [
   'delivery',
   'faq',
   'returns',
-  ...items.map((p) => 'products/' + p.slug),
+  ...[...items, ...demos].map((p) => 'products/' + p.slug),
 ]
 for (const path of pages) {
   await mkdir('dist/' + path, { recursive: true })

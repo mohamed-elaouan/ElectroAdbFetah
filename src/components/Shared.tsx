@@ -90,7 +90,11 @@ export function BusinessInfo() {
         <MapPin />
         <div>
           <strong>{t.address}</strong>
-          <p>{business.address[lang]}</p>
+          <p>
+            <a className="map-address" href={business.map} target="_blank" rel="noreferrer">
+              {business.address[lang]}
+            </a>
+          </p>
         </div>
       </div>
       <div>
@@ -120,5 +124,18 @@ export function PageTitle({ title, description }: { title: string; description?:
         <h1>{title}</h1>
       </div>
     </div>
+  )
+}
+
+export function StorePhoto() {
+  const { t } = useLang()
+  return (
+    <a className="store-photo" href={business.map} target="_blank" rel="noreferrer">
+      <img src="/images/storefront.png" width={1493} height={672} loading="lazy" alt={t.storefront} />
+      <span>
+        <MapPin size={19} />
+        {t.openMap}
+      </span>
+    </a>
   )
 }
