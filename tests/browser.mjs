@@ -1,0 +1,155 @@
+import { chromium } from 'playwright'
+import { createServer } from 'vite'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+const server = await createServer({ server: { host: '127.0.0.1', port: 5193 } })
+await server.listen()
+const origin = server.resolvedUrls.local[0]
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
+const errors = []
+try {
+  const page = await browser.newPage()
+  page.setDefaultTimeout(5000)
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.addInitScript(() => {
+    window.open = (url) => {
+      window.draft = url
+    }
+  })
+  await page.goto(origin)
+  await page.waitForSelector('.hero')
+  assert.equal(await page.locator('html').getAttribute('dir'), 'rtl')
+  assert.equal(await page.locator('html').getAttribute('lang'), 'ar')
+  for (const lang of ['ar', 'fr', 'en']) {
+    const copy = JSON.parse(readFileSync('src/locales/' + lang + '.json'))
+    await page.locator('.language select').selectOption(lang)
+    for (const path of [
+      '',
+      'products',
+      'categories',
+      'home-repair',
+      'about',
+      'contact',
+      'delivery',
+      'returns',
+      'faq',
+      'missing',
+    ]) {
+      await page.goto(origin + path)
+      await page.locator('h1').waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      assert.equal(await page.locator('html').getAttribute('lang'), lang)
+      assert.equal(await page.locator('html').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr')
+      assert.ok((await page.locator('footer').innerText()).includes(copy.friday))
+      assert.ok((await page.locator('footer').innerText()).includes('09:00–20:00'))
+      const urls = await page.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+      assert.ok(
+        urls.every(
+          (h) =>
+            h &&
+            (h.startsWith('/') || h.startsWith('#') || h.startsWith('https://wa.me/212693401444?text=')),
+        ),
+      )
+      await page.evaluate(() =>
+        Promise.all(
+          [...document.images].map((img) => {
+            img.loading = 'eager'
+            return img.decode()
+          }),
+        ),
+      )
+      for (const width of [320, 390, 768, 1110, 1440]) {
+        await page.setViewportSize({ width, height: 850 })
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
+        if (overflow > 1) errors.push([lang, path, width, overflow])
+      }
+      if (path === 'faq') {
+        await page.locator('summary').first().click()
+        assert.equal(await page.locator('details[open]').count(), 1)
+      }
+      if (path === 'home-repair') {
+        await page.locator('#booking button').click()
+        assert.equal(await page.locator('.error').count(), 6)
+        for (const [key, value] of Object.entries({
+          name: 'Test',
+          city: 'Beni Mellal',
+          phone: '0612345678',
+          brand: 'Fixture',
+          problem: 'A & B + صورة',
+          date: '2030-01-04',
+        }))
+          await page.locator('#' + key).fill(value)
+        await page.locator('#booking button').click()
+        assert.equal(await page.locator('.error').innerText(), copy.friday)
+        await page.locator('#date').fill('2030-01-05')
+        await page.locator('#booking button').click()
+        const url = new URL(await page.evaluate(() => window.draft))
+        assert.equal(url.pathname, '/212693401444')
+        assert.ok(url.searchParams.get('text').includes(copy.problem + ': A & B + صورة'))
+        assert.equal(await page.locator('.ready').innerText(), copy.ready)
+      }
+    }
+    await page.setViewportSize({ width: 375, height: 800 })
+    await page.locator('.hamburger').click()
+    await page.locator('nav a[href="/products"]').click()
+    await page.locator('.filters').waitFor()
+    await page.locator('.head input').fill('Ask & check+')
+    await page.locator('.head input').press('Enter')
+    await page.locator('.empty h2').getByText(copy.noResults).waitFor()
+    const link = await page.locator('.empty a').getAttribute('href')
+    assert.ok(new URL(link).searchParams.get('text').includes('Ask & check+'))
+    await page.locator('.section button.text-link').click()
+    await page.locator('.filters select').first().selectOption('motherboards')
+    assert.ok(page.url().includes('motherboards'))
+    console.log(lang, 'pages, layout, FAQ, contact, booking, navigation and search checked')
+  }
+  // Inject isolated test inventory into this browser only.
+  const name = { ar: 'تجربة', fr: 'Exemple', en: 'Test board' }
+  const fixture = {
+    name,
+    description: name,
+    category: 'motherboards',
+    featured: true,
+    available: true,
+    brand: 'Fixture',
+    slug: 'fixture',
+    priceMAD: 100,
+    reference: 'TEST-1',
+    images: ['/mark.svg', '/images/board.webp'],
+    added: '2026-01-01',
+  }
+  await page.route('**/src/products.json*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body:
+        'export default ' +
+        JSON.stringify([
+          fixture,
+          { ...fixture, brand: 'Other', slug: 'other', reference: 'TEST-2', priceMAD: 75 },
+        ]),
+    }),
+  )
+  await page.goto(origin)
+  await page.locator('a.product').first().waitFor()
+  await page.goto(origin + 'products')
+  await page.locator('.filters select').last().selectOption('asc')
+  await page.waitForFunction(
+    () => document.querySelector('.product')?.getAttribute('href') === '/products/other',
+  )
+  assert.equal(await page.locator('.product').first().getAttribute('href'), '/products/other')
+  await page.locator('.filters select').nth(1).selectOption('Fixture')
+  await page.waitForFunction(() => document.querySelectorAll('.product').length === 1)
+  await page.locator('a.product').click()
+  await page.locator('.gallery button').last().click()
+  assert.equal(await page.locator('.gallery .photo img').getAttribute('src'), '/images/board.webp')
+  await page.locator('.detail input').fill('3')
+  const msg = new URL(await page.locator('.detail a').getAttribute('href')).searchParams.get('text')
+  assert.ok(msg.includes('TEST-1') && msg.includes('Quantity: 3'))
+  assert.deepEqual(errors, [])
+  console.log('Product grid, gallery, inquiry and layout checks passed')
+} finally {
+  await browser.close()
+  await server.close()
+}

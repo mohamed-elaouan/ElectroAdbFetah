@@ -1,0 +1,141 @@
+import { Link } from 'react-router-dom'
+import {
+  Headset,
+  HousePlug,
+  LayoutGrid,
+  MapPin,
+  Microchip,
+  ScanSearch,
+  Truck,
+  Wrench,
+} from 'lucide-react'
+import { useLang } from '../i18n'
+import { Chat, Meta, PageTitle } from '../components/Shared'
+import { ProductGrid, items } from './Products'
+import { filterProducts } from '../domain'
+
+export function BoardCard() {
+  const { t } = useLang()
+  return (
+    <article className="feature board">
+      <img src="/images/board.webp" alt="" loading="lazy" />
+      <div>
+        <Microchip />
+        <h2>{t.motherboards}</h2>
+        <p>{t.boardInfo}</p>
+        <Link className="text-link" to="/products?category=motherboards">
+          {t.viewCategory}
+        </Link>
+      </div>
+    </article>
+  )
+}
+export function Categories() {
+  const { t } = useLang()
+  return (
+    <>
+      <PageTitle title={t.categories} />
+      <div className="wrap section duo">
+        <BoardCard />
+        <Help />
+      </div>
+    </>
+  )
+}
+export function Help() {
+  const { t } = useLang()
+  return (
+    <div className="help">
+      <h2>{t.help}</h2>
+      <p>{t.helpText}</p>
+      <Chat message={t.inquiry} />
+    </div>
+  )
+}
+export default function Home() {
+  const { t, lang } = useLang()
+  const benefits = [
+    { icon: ScanSearch, title: t.match, text: t.matchHint, path: '/products' },
+    { icon: HousePlug, title: t.expert, text: t.area, path: '/home-repair' },
+    { icon: Truck, title: t.truck, text: t.truckHint, path: '/delivery' },
+    { icon: Headset, title: t.support, text: t.supportHint, path: '/contact' },
+  ]
+  return (
+    <>
+      <Meta title={t.parts + ' ' + t.headline} description={t.intro} />
+      <section className="hero">
+        <img className="hero-photo" src="/images/board.webp" fetchPriority="high" alt="" />
+        <div className="wrap">
+          <div className="hero-copy">
+            <div className="kicker">
+              <MapPin size={18} />
+              {t.location}
+            </div>
+            <h1>
+              {t.parts}
+              <span>{t.headline}</span>
+            </h1>
+            <p>{t.intro}</p>
+            <div className="actions">
+              <Link to="/products" className="btn primary">
+                <LayoutGrid size={20} />
+                {t.explore}
+              </Link>
+              <Link to="/home-repair" className="btn outline">
+                <Wrench size={20} />
+                {t.book}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="benefits">
+        <div className="wrap">
+          {benefits.map(({ icon: Icon, title, text, path }) => (
+            <Link key={path} to={path}>
+              <Icon strokeWidth={1.8} />
+              <div>
+                <strong>{title}</strong>
+                <p>{text}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+      <div className="wrap section">
+        <div className="section-heading">
+          <h2>{t.discover}</h2>
+          <Link to="/categories">{t.categories}</Link>
+        </div>
+        <div className="duo">
+          <BoardCard />
+          <article className="feature visit">
+            <img src="/images/visit.webp" alt="" loading="lazy" />
+            <div>
+              <Wrench />
+              <h2>{t.service}</h2>
+              <p>{t.visitInfo}</p>
+              <Link className="text-link" to="/home-repair">
+                {t.book}
+              </Link>
+            </div>
+          </article>
+        </div>
+        <ProductGrid title={t.featured} items={items.filter((p) => p.featured).slice(0, 4)} />
+        <ProductGrid
+          title={t.latest}
+          items={filterProducts(items, new URLSearchParams(), lang).slice(0, 4)}
+        />
+      </div>
+      <section className="why">
+        <div className="wrap duo">
+          <div>
+            <h2>{t.why}</h2>
+            <p>{t.whyText}</p>
+          </div>
+          <Help />
+        </div>
+      </section>
+    </>
+  )
+}
