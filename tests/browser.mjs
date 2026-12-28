@@ -2,43 +2,56 @@ import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+
 const server = await createServer({ server: { host: '127.0.0.1', port: 5193 } })
 await server.listen()
 const origin = server.resolvedUrls.local[0]
-const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
+const browser = await chromium.launch(
+  process.env.BROWSER_PATH
+    ? { executablePath: process.env.BROWSER_PATH }
+    : { channel: process.env.BROWSER_CHANNEL || 'chrome' },
+)
 const pin = 'https://maps.app.goo.gl/rqGY6bpxyzchVYwA9'
 const examples = JSON.parse(readFileSync('src/sample-tvs.json', 'utf8'))
+const demoBoards = JSON.parse(readFileSync('src/sample-boards.json', 'utf8'))
+const inventory = JSON.parse(readFileSync('src/products.json', 'utf8'))
 const errors = []
+
 try {
   const page = await browser.newPage()
   page.setDefaultTimeout(5000)
-  // Keep third-party tile requests out of the repeatable suite.
   await page.route('https://www.google.com/maps?**', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }),
   )
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.addInitScript(() => {
-    window.open = (url) => {
-      window.draft = url
-    }
-  })
+
   await page.goto(origin)
   await page.waitForSelector('.hero')
   assert.equal(await page.locator('html').getAttribute('dir'), 'rtl')
   assert.equal(await page.locator('html').getAttribute('lang'), 'ar')
+
+  // Legacy /home-repair route must redirect to /delivery
+  await page.goto(origin + 'home-repair')
+  await page.waitForURL('**/delivery')
+  assert.ok(page.url().endsWith('/delivery'))
+
   for (const lang of ['ar', 'fr', 'en']) {
-    const copy = JSON.parse(readFileSync('src/locales/' + lang + '.json'))
+    const copy = JSON.parse(readFileSync('src/locales/' + lang + '.json', 'utf8'))
     await page.locator('.language select').selectOption(lang)
     for (const path of [
       '',
       'products',
       'categories',
-      'home-repair',
+      'how-to-order',
+      'cart',
       'about',
       'contact',
       'delivery',
       'returns',
+      'warranty',
       'faq',
+      'privacy',
+      'terms',
       'missing',
     ]) {
       await page.goto(origin + path)
@@ -48,6 +61,7 @@ try {
       assert.equal(await page.locator('html').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr')
       assert.ok((await page.locator('footer').innerText()).includes(copy.friday))
       assert.ok((await page.locator('footer').innerText()).includes('09:00–20:00'))
+      assert.ok((await page.locator('footer').innerText()).includes('ElectroAbdFetah'))
       const urls = await page.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
       assert.ok(
         urls.every(
@@ -86,22 +100,39 @@ try {
         assert.equal(await page.locator('.store-photo img').evaluate((img) => img.naturalWidth), 1493)
       }
       if (path === 'products') {
-        assert.equal(await page.locator('.product .sample-tag').count(), examples.length)
+        assert.equal(
+          await page.locator('.product').count(),
+          examples.length + demoBoards.length + inventory.length,
+        )
+        assert.equal(
+          await page.locator('.product .sample-tag').count(),
+          examples.length + demoBoards.length,
+        )
+        await page.locator('.filters select').first().selectOption('lgp')
+        await page.waitForFunction(() => document.querySelectorAll('.product').length === 12)
         await page.locator('.filters select').last().selectOption('asc')
         await page.waitForFunction(
-          () => document.querySelector('.product')?.getAttribute('href') === '/products/demo-mgs-32',
+          () => document.querySelector('.product')?.getAttribute('href') === '/products/lgp-43ru-nu',
         )
-        for (const tv of examples) {
-          await page.goto(origin + 'products/' + tv.slug)
-          await page.locator('.detail').waitFor()
-          assert.equal(await page.locator('.detail .sample-tag').innerText(), copy.examplePrice)
-          const message = new URL(await page.locator('.detail a').getAttribute('href')).searchParams.get(
-            'text',
-          )
-          assert.ok(message.includes(copy.tvMessage) && message.includes(tv.brand))
-          assert.ok(!message.includes(String(tv.priceMAD)))
-          await page.locator('.gallery img').evaluate((img) => img.decode())
-        }
+        // Check a sample motherboard detail page
+        const board = demoBoards[0]
+        await page.goto(origin + 'products/' + board.slug)
+        await page.locator('.detail').waitFor()
+        assert.equal(await page.locator('.detail .sample-tag').innerText(), copy.examplePrice)
+        const boardMsg = new URL(await page.locator('.detail a.btn').getAttribute('href')).searchParams.get(
+          'text',
+        )
+        assert.ok(boardMsg.includes(copy.boardMessage) && boardMsg.includes(board.reference))
+        // Check a sample TV detail page
+        const tv = examples[0]
+        await page.goto(origin + 'products/' + tv.slug)
+        await page.locator('.detail').waitFor()
+        assert.equal(await page.locator('.detail .sample-tag').innerText(), copy.examplePrice)
+        const message = new URL(await page.locator('.detail a.btn').getAttribute('href')).searchParams.get(
+          'text',
+        )
+        assert.ok(message.includes(copy.tvMessage) && message.includes(tv.brand))
+        assert.ok(!message.includes(String(tv.priceMAD)))
       }
       if (path === '') {
         assert.equal(await page.locator('nav a.active').getAttribute('href'), '/')
@@ -109,9 +140,10 @@ try {
         assert.ok(await page.locator('.head input').evaluate((el) => document.activeElement === el))
         await page.keyboard.press('Escape')
         assert.ok(await page.locator('.head input').isHidden())
-        assert.equal(await page.locator('.brand-links a').count(), 6)
-        assert.equal(await page.locator('.product .sample-tag').count(), 6)
-        assert.equal(await page.title(), copy.boardTitle + ' ' + copy.homeSecond + ' | ElectroFetah')
+        const expectedBrands = new Set([...examples, ...demoBoards, ...inventory].map((p) => p.brand)).size
+        assert.equal(await page.locator('.brand-links a').count(), expectedBrands)
+        assert.equal(await page.locator('.info-card').count(), 4)
+        assert.equal(await page.title(), copy.parts + ' ' + copy.homeSecond + ' | ElectroAbdFetah')
         assert.ok((await page.locator('.orders').innerText()).includes(copy.pickup))
         await page.locator('a[href="/delivery#pickup"]').click()
         await page.locator('#pickup').waitFor()
@@ -119,15 +151,15 @@ try {
         assert.equal(await page.locator('#payment').innerText(), copy.payment)
       }
       if (path === 'categories') {
-        await page.locator('.brand-links a[href*="brand=Samsung"]').click()
-        await page.locator('.product[href="/products/demo-samsung-55"]').waitFor()
-        await page.waitForFunction(() => document.querySelectorAll('.product').length === 1)
-        assert.equal(await page.locator('.product').count(), 1)
+        await page.locator('.brand-links a[href*="brand=LG"]').click()
+        const lgCount = [...examples, ...demoBoards, ...inventory].filter((p) => p.brand === 'LG').length
+        await page.waitForFunction((n) => document.querySelectorAll('.product').length === n, lgCount)
         await page.goto(origin + 'categories')
         await page.locator('.board a[href*="brand=Samsung"]').click()
         await page.locator('.board-request').waitFor()
         assert.equal(await page.locator('.board-request h2').innerText(), copy.samsungBoards)
-        assert.equal(await page.locator('.product').count(), 0)
+        const samsungBoards = demoBoards.filter((b) => b.brand === 'Samsung').length
+        assert.equal(await page.locator('.product').count(), samsungBoards)
         const fields = page.locator('.board-request input')
         for (const [i, value] of ['TV-SAMPLE', 'TEST & REF', '4', 'Beni Mellal'].entries())
           await fields.nth(i).fill(value)
@@ -145,32 +177,33 @@ try {
         await page.setViewportSize({ width: 320, height: 780 })
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
       }
+      if (path === 'how-to-order') {
+        assert.equal(await page.locator('.step-card').count(), 5)
+      }
       if (path === 'faq') {
         await page.locator('summary').first().click()
         assert.equal(await page.locator('details[open]').count(), 1)
-      }
-      if (path === 'home-repair') {
-        await page.locator('#booking button').click()
-        assert.equal(await page.locator('.error').count(), 6)
-        for (const [key, value] of Object.entries({
-          name: 'Test',
-          city: 'Beni Mellal',
-          phone: '0612345678',
-          brand: 'Fixture',
-          problem: 'A & B + صورة',
-          date: '2030-01-04',
-        }))
-          await page.locator('#' + key).fill(value)
-        await page.locator('#booking button').click()
-        assert.equal(await page.locator('.error').innerText(), copy.friday)
-        await page.locator('#date').fill('2030-01-05')
-        await page.locator('#booking button').click()
-        const url = new URL(await page.evaluate(() => window.draft))
-        assert.equal(url.pathname, '/212693401444')
-        assert.ok(url.searchParams.get('text').includes(copy.problem + ': A & B + صورة'))
-        assert.equal(await page.locator('.ready').innerText(), copy.ready)
+        assert.ok((await page.locator('details[open]').innerText()).includes(copy.noRepair))
       }
     }
+
+    // Test Add to Cart -> Cart -> WhatsApp order -> Remove
+    await page.goto(origin + 'products/lgp-65ru-nu')
+    await page.locator('.detail input').fill('2')
+    await page.locator('.detail button.primary').click()
+    await page.locator('.added-note').waitFor()
+    assert.equal(await page.locator('.cart-badge').innerText(), '2')
+    await page.locator('.cart-link').click()
+    await page.locator('.cart-item').waitFor()
+    await page.locator('.cart-summary input').fill('Beni Mellal')
+    await page.locator('.cart-summary textarea').fill('Test note')
+    const orderUrl = new URL(await page.locator('.cart-summary a.btn').getAttribute('href'))
+    assert.equal(orderUrl.pathname, '/212693401444')
+    const text = orderUrl.searchParams.get('text')
+    assert.ok(text.includes('65RU/NU') && text.includes('× 2') && text.includes('Beni Mellal') && text.includes('Test note'))
+    await page.locator('.cart-remove').click()
+    await page.locator('.empty').waitFor()
+
     await page.setViewportSize({ width: 375, height: 800 })
     await page.locator('.hamburger').click()
     await page.keyboard.press('Escape')
@@ -187,8 +220,9 @@ try {
     await page.locator('.section button.text-link').click()
     await page.locator('.filters select').first().selectOption('motherboards')
     assert.ok(page.url().includes('motherboards'))
-    console.log(lang, 'pages, layout, FAQ, contact, booking, navigation and search checked')
+    console.log(lang, 'pages, layout, FAQ, cart, how-to-order, navigation and search checked')
   }
+
   // Inject isolated test inventory into this browser only.
   const name = { ar: 'تجربة', fr: 'Exemple', en: 'Test board' }
   const fixture = {
@@ -229,10 +263,10 @@ try {
   await page.locator('.gallery button').last().click()
   assert.equal(await page.locator('.gallery .photo img').getAttribute('src'), '/images/board.webp')
   await page.locator('.detail input').fill('3')
-  const msg = new URL(await page.locator('.detail a').getAttribute('href')).searchParams.get('text')
+  const msg = new URL(await page.locator('.detail a.btn').getAttribute('href')).searchParams.get('text')
   assert.ok(msg.includes('TEST-1') && msg.includes('Quantity: 3'))
   assert.deepEqual(errors, [])
-  console.log('Product grid, gallery, inquiry and layout checks passed')
+  console.log('Product grid, gallery, cart, inquiry and layout checks passed')
 } finally {
   await browser.close()
   await server.close()

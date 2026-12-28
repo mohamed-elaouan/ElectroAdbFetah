@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { ChevronDown, Truck, ClipboardCheck } from 'lucide-react'
+import { ChevronDown, FileText, ShieldCheck, Truck } from 'lucide-react'
 import { business } from '../domain'
 import { useLang } from '../i18n'
 import { BusinessInfo, Chat, PageTitle, StorePhoto, StoreMap } from '../components/Shared'
 
-export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 'returns' | 'delivery' }) {
+type InfoPage = 'about' | 'contact' | 'faq' | 'returns' | 'delivery' | 'warranty' | 'privacy' | 'terms'
+
+export default function Info({ page }: { page: InfoPage }) {
   const { t } = useLang()
   const { hash } = useLocation()
   useEffect(() => {
@@ -13,27 +15,40 @@ export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 're
       document.getElementById(hash.slice(1))?.scrollIntoView()
     }
   }, [page, hash])
-  const copy = {
+  const copy: Record<InfoPage, string> = {
     about: t.aboutText,
     contact: t.contactText,
     returns: t.returnsText,
+    warranty: t.returnsText,
     delivery: t.shippingText,
     faq: t.helpText,
+    privacy: t.privacyText,
+    terms: t.termsText,
   }
   const questions = [
+    [t.qRepair, t.noRepair],
+    [t.qTvs, t.tvsFaq],
     [t.qModel, t.helpText],
     [t.qMatch, t.matchText],
+    [t.qKit, t.kitText],
     [t.qOrder, t.bulkText],
     [t.qPayment, t.paymentText],
-    [t.qPickup, t.pickupText],
-    [t.qVisit, t.confirm],
     [t.qDelivery, t.shippingText],
-    [t.qReturn, t.returnsText],
+    [t.qPickup, t.pickupText],
+    [t.qWarranty, t.returnsText],
   ]
-  const Icon = page === 'delivery' ? Truck : ClipboardCheck
+  const Icon =
+    page === 'delivery'
+      ? Truck
+      : page === 'returns' || page === 'warranty'
+        ? ShieldCheck
+        : FileText
+  const showIcon = ['delivery', 'returns', 'warranty', 'privacy', 'terms'].includes(page)
+  const paragraphs = copy[page].split('\n\n')
+
   return (
     <>
-      <PageTitle title={t[page]} description={copy[page]} />
+      <PageTitle title={t[page]} description={paragraphs[0]} />
       <div className="wrap section info-layout">
         <article>
           {page === 'faq' ? (
@@ -53,12 +68,14 @@ export default function Info({ page }: { page: 'about' | 'contact' | 'faq' | 're
                   <StorePhoto />
                 </div>
               )}
-              {page === 'contact' && <h2 className="mb-4">ElectroFetah</h2>}
-              {(page === 'delivery' || page === 'returns') && (
-                <Icon className="mb-6 text-amber-700" size={44} />
-              )}
+              {page === 'contact' && <h2 className="mb-4">ElectroAbdFetah</h2>}
+              {showIcon && <Icon className="mb-6 text-amber-700" size={44} />}
               {page === 'delivery' && <h2 className="mb-3">{t.truck}</h2>}
-              <p>{copy[page]}</p>
+              {paragraphs.map((text, i) => (
+                <p key={i} className={i > 0 ? 'mt-4' : undefined}>
+                  {text}
+                </p>
+              ))}
               {page === 'delivery' && (
                 <>
                   <h2 className="mt-8 mb-3" id="pickup">

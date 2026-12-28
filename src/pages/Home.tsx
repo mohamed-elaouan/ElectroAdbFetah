@@ -1,21 +1,24 @@
 import { Link } from 'react-router-dom'
 import {
   Boxes,
+  Check,
   ClipboardCheck,
   Store,
   Headset,
-  HousePlug,
+  Info,
+  Layers,
   LayoutGrid,
   MapPin,
   Microchip,
+  PhoneCall,
   ScanSearch,
+  ShieldCheck,
   Truck,
-  Wrench,
 } from 'lucide-react'
 import { useLang } from '../i18n'
 import { Chat, Meta, PageTitle, StorePhoto, StoreMap, BusinessInfo } from '../components/Shared'
 import { ProductGrid, BrandDirectory } from './Products'
-import { items, examples } from '../catalog'
+import { items, examples, exampleBoards } from '../catalog'
 import { filterProducts } from '../domain'
 
 export function BoardCard() {
@@ -39,6 +42,24 @@ export function BoardCard() {
     </article>
   )
 }
+
+export function LgpCard() {
+  const { t } = useLang()
+  return (
+    <article className="feature lgp">
+      <img src="/images/lgp-panel.svg" alt="" loading="lazy" />
+      <div>
+        <Layers />
+        <h2>{t.lgp}</h2>
+        <p>{t.lgpInfo}</p>
+        <Link className="text-link" to="/products?category=lgp">
+          {t.viewCategory}
+        </Link>
+      </div>
+    </article>
+  )
+}
+
 export function Categories() {
   const { t } = useLang()
   return (
@@ -47,14 +68,19 @@ export function Categories() {
       <div className="wrap section">
         <BrandDirectory />
         <div className="duo">
+          <LgpCard />
           <BoardCard />
+        </div>
+        <div className="mt-8">
           <Help />
         </div>
-        <ProductGrid title={t.sampleTVs} items={examples} />
+        <ProductGrid title={t.sampleBoards} note={t.sampleBoardNote} items={exampleBoards} />
+        <ProductGrid title={t.sampleTVs} note={t.sampleNote} items={examples} />
       </div>
     </>
   )
 }
+
 export function Help() {
   const { t } = useLang()
   return (
@@ -65,6 +91,7 @@ export function Help() {
     </div>
   )
 }
+
 function OrderServices() {
   const { t } = useLang()
   const services = [
@@ -94,17 +121,50 @@ function OrderServices() {
   )
 }
 
+function InfoCards() {
+  const { t } = useLang()
+  const cards = [
+    { icon: Info, title: t.about, text: t.aboutText, path: '/about' },
+    { icon: Truck, title: t.delivery, text: t.shippingText, path: '/delivery' },
+    { icon: ShieldCheck, title: t.returns, text: t.returnsText, path: '/returns' },
+    { icon: PhoneCall, title: t.contact, text: t.contactText, path: '/contact' },
+  ]
+  return (
+    <section className="info-cards">
+      <div className="section-heading">
+        <h2>{t.infoTitle}</h2>
+        <Link to="/how-to-order">{t.howToOrder}</Link>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map(({ icon: Icon, title, text, path }) => (
+          <article className="panel info-card" key={path}>
+            <h3>
+              <Icon size={22} />
+              <Link to={path}>{title}</Link>
+            </h3>
+            <p>{text}</p>
+            <Link className="text-link" to={path}>
+              {t.details}
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
   const { t, lang } = useLang()
   const benefits = [
-    { icon: ScanSearch, title: t.match, text: t.matchHint, path: '/products?category=motherboards' },
-    { icon: HousePlug, title: t.expert, text: t.area, path: '/home-repair' },
     { icon: Truck, title: t.truck, text: t.truckHint, path: '/delivery' },
+    { icon: ScanSearch, title: t.match, text: t.matchHint, path: '/products?category=lgp' },
+    { icon: ClipboardCheck, title: t.payment, text: t.paymentHint, path: '/how-to-order' },
     { icon: Headset, title: t.support, text: t.supportHint, path: '/contact' },
   ]
+  const ticks = [t.tickDelivery, t.tickConfirm, t.tickSupport]
   return (
     <>
-      <Meta title={t.boardTitle + ' ' + t.homeSecond} description={t.intro} />
+      <Meta title={t.parts + ' ' + t.homeSecond} description={t.intro} />
       <section className="hero">
         <img className="hero-photo" src="/images/board.webp" fetchPriority="high" alt="" />
         <div className="wrap">
@@ -114,7 +174,7 @@ export default function Home() {
               {t.location}
             </div>
             <h1>
-              {t.boardTitle} <span>{t.homeSecond}</span>
+              {t.parts} <span>{t.homeSecond}</span>
             </h1>
             <p>{t.intro}</p>
             <div className="actions">
@@ -122,11 +182,18 @@ export default function Home() {
                 <LayoutGrid size={20} />
                 {t.explore}
               </Link>
-              <Link to="/home-repair" className="btn outline">
-                <Wrench size={20} />
-                {t.book}
-              </Link>
+              <Chat message={t.inquiry} variant="outline">
+                {t.askHelp}
+              </Chat>
             </div>
+            <ul className="hero-ticks">
+              {ticks.map((item) => (
+                <li key={item}>
+                  <Check size={16} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -145,31 +212,23 @@ export default function Home() {
       </div>
       <div className="wrap section">
         <BrandDirectory />
-        <ProductGrid title={t.sampleTVs} items={examples} />
-        <div className="section-heading mt-14">
+        <div className="section-heading mt-10">
           <h2>{t.discover}</h2>
           <Link to="/categories">{t.categories}</Link>
         </div>
         <div className="duo">
+          <LgpCard />
           <BoardCard />
-          <article className="feature visit">
-            <img src="/images/visit.webp" alt="" loading="lazy" />
-            <div>
-              <Wrench />
-              <h2>{t.service}</h2>
-              <p>{t.visitInfo}</p>
-              <Link className="text-link" to="/home-repair">
-                {t.book}
-              </Link>
-            </div>
-          </article>
         </div>
-        <ProductGrid title={t.featured} items={items.filter((p) => p.featured).slice(0, 4)} />
+        <ProductGrid title={t.featured} items={items.filter((p) => p.featured).slice(0, 6)} />
         <ProductGrid
           title={t.latest}
-          items={filterProducts(items, new URLSearchParams(), lang).slice(0, 4)}
+          items={filterProducts(items, new URLSearchParams(), lang).slice(0, 6)}
         />
+        <ProductGrid title={t.sampleBoards} note={t.sampleBoardNote} items={exampleBoards} />
+        <ProductGrid title={t.sampleTVs} note={t.sampleNote} items={examples} />
         <OrderServices />
+        <InfoCards />
       </div>
       <section className="wrap store-visit">
         <div className="section-heading">

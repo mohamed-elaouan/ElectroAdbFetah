@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "demo-board-samsung-bn41",
+    "brand": "Samsung",
+    "reference": "BN41-02756B",
+    "series": "TU7000 / TU8000 / AU7000",
+    "sizes": "43\" – 65\"",
+    "priceMAD": 650,
+    "image": "/images/board-0.webp"
+  },
+  {
+    "slug": "demo-board-lg-eax6908",
+    "brand": "LG",
+    "reference": "EAX69083603",
+    "series": "UN / UP / NANO webOS",
+    "sizes": "43\" – 65\"",
+    "priceMAD": 720,
+    "image": "/images/board-1.webp"
+  },
+  {
+    "slug": "demo-board-vestel-17mb140",
+    "brand": "Vestel",
+    "reference": "17MB140",
+    "series": "Vestel / Vision / Finlux",
+    "sizes": "32\" – 43\"",
+    "priceMAD": 390,
+    "image": "/images/board-2.webp"
+  },
+  {
+    "slug": "demo-board-tcl-40rt51",
+    "brand": "TCL",
+    "reference": "40-RT51H1-MAB2HG",
+    "series": "P615 / P715 / P725 Android",
+    "sizes": "43\" – 55\"",
+    "priceMAD": 580,
+    "image": "/images/board-3.webp"
+  },
+  {
+    "slug": "demo-board-hisense-rsag",
+    "brand": "Hisense",
+    "reference": "RSAG7.820.8718",
+    "series": "A6 / A7 / U6 VIDAA",
+    "sizes": "43\" – 58\"",
+    "priceMAD": 540,
+    "image": "/images/board-4.webp"
+  },
+  {
+    "slug": "demo-board-sony-1983",
+    "brand": "Sony",
+    "reference": "1-983-119-21",
+    "series": "Bravia X80 / X85 Android",
+    "sizes": "49\" – 65\"",
+    "priceMAD": 890,
+    "image": "/images/board-5.webp"
+  }
+]

@@ -1,48 +1,53 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { bookingMessage, validate, whatsapp, filterProducts, fields } from '../src/domain.ts'
+import { orderMessage, whatsapp, filterProducts, categories } from '../src/domain.ts'
 
-const data = {
-  name: 'Test',
-  phone: '06 12 34 56 78',
-  brand: 'Fixture',
-  model: '',
-  city: 'Beni Mellal',
-  date: '2027-01-02',
-  problem: 'Audio & vidéo + صورة',
-  extra: '',
-}
-const now = '2026-12-27'
-test('local numbers, international numbers and Arabic digits', () => {
-  for (const phone of [data.phone, '+212612345678', '٠٦١٢٣٤٥٦٧٨', '00212612345678'])
-    assert.deepEqual(validate({ ...data, phone }, now), {})
-  for (const phone of ['', '+212000', 'abc', '1234', '0000000000'])
-    assert.ok(validate({ ...data, phone }, now).phone)
-})
-test('calendar and required fields', () => {
-  for (const key of fields.filter((f) => !['model', 'extra'].includes(f)))
-    assert.equal(validate({ ...data, [key]: '  ' }, now)[key], 'required')
-  for (const date of ['2026-12-26', '2027-02-30', 'abc'])
-    assert.equal(validate({ ...data, date }, now).date, 'badDate')
-  assert.equal(validate({ ...data, date: '2027-01-01' }, now).date, 'friday')
-  assert.deepEqual(validate({ ...data, date: now }, now), {})
-})
-test('locale coverage, draft encoding and omission of optional values', () => {
-  const read = (lang) => JSON.parse(readFileSync('src/locales/' + lang + '.json'))
+const products = JSON.parse(readFileSync('src/products.json', 'utf8'))
+
+test('locale coverage, rename, removal of home-repair keys, and order draft encoding', () => {
+  const read = (lang) => JSON.parse(readFileSync('src/locales/' + lang + '.json', 'utf8'))
+  const forbiddenKeys = ['repair', 'service', 'book', 'visitInfo', 'repairIntro', 'bookingIntro', 'qVisit']
   for (const lang of ['ar', 'fr', 'en']) {
     const t = read(lang)
     assert.deepEqual(Object.keys(t).sort(), Object.keys(read('ar')).sort())
     assert.ok(Object.values(t).every((s) => s.trim()))
-    const draft = bookingMessage(data, t)
+    for (const key of forbiddenKeys) assert.equal(Object.hasOwn(t, key), false)
+    const serialized = JSON.stringify(t)
+    assert.equal(serialized.includes('ElectroFetah'), false)
+    assert.equal(serialized.includes('إلكترو فتاح'), false)
+
+    const sampleLine = { product: products[0], quantity: 2 }
+    const draft = orderMessage([sampleLine], 'Beni Mellal', '', lang, t)
     const url = new URL(whatsapp(draft))
     assert.equal(url.origin + url.pathname, 'https://wa.me/212693401444')
     assert.equal(url.searchParams.get('text'), draft)
-    assert.ok(
-      draft.includes(data.problem) && !draft.includes(t.extra + ':') && !draft.includes(t.model + ':'),
-    )
+    assert.ok(draft.includes(products[0].reference))
+    assert.ok(draft.includes('× 2'))
+    assert.ok(draft.includes('Beni Mellal'))
+    assert.equal(draft.includes(t.notes + ':'), false)
+
+    const withNotes = orderMessage([sampleLine], 'Casablanca', 'Urgent & fragile', lang, t)
+    assert.ok(withNotes.includes(t.notes + ': Urgent & fragile'))
   }
 })
+
+test('catalog inventory contains 12 valid LGP products and no backlight', () => {
+  assert.equal(products.length, 12)
+  const slugs = new Set()
+  for (const p of products) {
+    assert.equal(p.category, 'lgp')
+    assert.ok(categories.includes(p.category))
+    assert.ok(/^[a-z0-9-]+$/.test(p.slug))
+    assert.equal(slugs.has(p.slug), false)
+    slugs.add(p.slug)
+    assert.ok(p.priceMAD > 0)
+    assert.equal(p.available, true)
+    assert.ok(p.images.length >= 1)
+    assert.equal(p.slug.includes('led'), false)
+  }
+})
+
 test('isolated search and filter fixtures', () => {
   const sample = {
     category: 'motherboards',
@@ -64,4 +69,8 @@ test('isolated search and filter fixtures', () => {
   assert.deepEqual(filter('q=fixture&sort=asc'), [20, null])
   assert.deepEqual(filter('sort=desc'), [40, 20, null])
   assert.deepEqual(filter('q=absent'), [])
+
+  const lgpFiltered = filterProducts(products, new URLSearchParams('category=lgp&brand=LG'), 'en')
+  assert.equal(lgpFiltered.length, 1)
+  assert.equal(lgpFiltered[0].slug, 'lgp-65nano')
 })

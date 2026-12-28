@@ -1,40 +1,82 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "catalog": "https://www.electrolembarki.ma/collections/all",
   "listingsChecked": 103,
+  "excludedCategories": [
+    {
+      "title": "LED",
+      "source": "https://www.electrolembarki.ma/collections/led-kits",
+      "count": 31,
+      "reason": "Backlight category excluded by request"
+    },
+    {
+      "title": "Samsung",
+      "source": "https://www.electrolembarki.ma/collections/led-samsung",
+      "count": 31,
+      "reason": "Backlight category excluded by request"
+    },
+    {
+      "title": "LG",
+      "source": "https://www.electrolembarki.ma/collections/led-lg",
+      "count": 29,
+      "reason": "Backlight category excluded by request"
+    }
+  ],
   "categories": [
+    {
+      "title": "LGP",
+      "source": "https://www.electrolembarki.ma/collections/lgp-panels",
+      "products": [
+        "lgp-65ru-nu",
+        "lgp-65nano",
+        "lgp-65au8000",
+        "lgp-58nu",
+        "lgp-55nu-ru",
+        "lgp-55ku7975",
+        "lgp-55js9990",
+        "lgp-55au8000-55bu8000",
+        "lgp-50nu-ru",
+        "lgp-49ru-nu",
+        "lgp-49ku7",
+        "lgp-43ru-nu"
+      ]
+    },
     {
       "title": "carte mere",
       "source": "https://www.electrolembarki.ma/collections/carte-mere",
-      "products": []
-    },
-    {
-      "title": "cart mere samsung",
-      "brand": "Samsung",
-      "source": "https://www.electrolembarki.ma/collections/cart-mere-samsung",
       "products": []
     }
   ],
   "services": [
     {
       "source": "https://www.electrolembarki.ma/",
-      "topics": ["Retail and wholesale parts requests", "Technical support on WhatsApp"]
+      "topics": [
+        "Retail and wholesale parts requests",
+        "Technical support on WhatsApp",
+        "Delivery to all cities in Morocco",
+        "Useful information cards before ordering"
+      ]
     },
     {
       "source": "https://www.electrolembarki.ma/pages/faq",
-      "topics": ["Check the part reference and photos for compatibility"]
+      "topics": [
+        "Check the part reference and photos for compatibility",
+        "Prices are per full kit in MAD",
+        "1-week warranty for manufacturing defects (replacement only)"
+      ]
     },
     {
       "source": "https://www.electrolembarki.ma/pages/how-to-pay",
       "topics": [
-        "Send quantity and city in WhatsApp",
-        "Confirm stock and total before payment",
-        "Money transfer instructions after confirmation"
+        "Add parts to cart and set quantities",
+        "Send city and notes via WhatsApp",
+        "Confirm stock, delivery cost and total before payment",
+        "Money transfer details sent after confirmation"
       ]
     },
     {
       "source": "https://www.electrolembarki.ma/pages/shipping-delivery",
-      "topics": ["Check shipping cost and timing by city"]
+      "topics": ["Delivery cost and timing confirmed by city before payment"]
     },
     {
       "source": "https://www.electrolembarki.ma/pages/contact-us",
@@ -42,7 +84,11 @@
     },
     {
       "source": "https://www.electrolembarki.ma/pages/return-policy",
-      "topics": ["Report defects with reference, proof of purchase, photos and description"]
+      "topics": [
+        "1-week warranty covering manufacturing defects only",
+        "Replacement only, no refunds",
+        "Report defects with reference, proof of purchase, photos and description"
+      ]
     }
   ]
 }

@@ -14,7 +14,7 @@ export const business = {
     en: 'Rue Al Baroudi, Beni Mellal, Morocco',
   },
 }
-export const categories = ['televisions', 'motherboards'] as const
+export const categories = ['televisions', 'motherboards', 'lgp'] as const
 export interface Product {
   example?: boolean
   slug: string
@@ -34,11 +34,19 @@ export interface Product {
 export const whatsapp = (message: string) =>
   'https://wa.me/' + business.phone + '?text=' + encodeURIComponent(message)
 
+export const formatMAD = (amount: number, lang: Lang) =>
+  new Intl.NumberFormat(lang + '-MA', {
+    style: 'currency',
+    currency: 'MAD',
+    minimumFractionDigits: 0,
+  }).format(amount)
+
 const normalize = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFD')
     .replace(/\p{M}|[\s./_-]/gu, '')
+
 export function filterProducts(items: Product[], params: URLSearchParams, lang: Lang) {
   const q = normalize(params.get('q') || '')
   const brand = params.get('brand'),
@@ -64,34 +72,46 @@ export function filterProducts(items: Product[], params: URLSearchParams, lang: 
       return (a.priceMAD - b.priceMAD) * (sort === 'asc' ? 1 : -1)
     })
 }
-export function today() {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: business.zone }).format(new Date())
+
+export interface CartLine {
+  product: Product
+  quantity: number
 }
-export const fields = ['name', 'phone', 'city', 'brand', 'model', 'problem', 'date', 'extra'] as const
-export type Field = (typeof fields)[number]
-export type RequestData = Record<Field, string>
-export const optional = (key: Field) => key === 'model' || key === 'extra'
-export function validate(data: RequestData, now = today()) {
-  const issues: Partial<Record<Field, 'required' | 'badPhone' | 'badDate' | 'friday'>> = {}
-  for (const field of fields) {
-    if (!optional(field) && !data[field].trim()) issues[field] = 'required'
-  }
-  const phone = data.phone
-    .replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 1632))
-    .replace(/[\s().-]/g, '')
-  if (!issues.phone && !/^(?:0[5-7]\d{8}|(?:\+|00)212[5-7]\d{8}|\+(?!212)[1-9]\d{7,14})$/.test(phone))
-    issues.phone = 'badPhone'
-  if (!issues.date) {
-    const date = new Date(data.date + 'T00:00:00Z')
-    if (isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== data.date || data.date < now)
-      issues.date = 'badDate'
-    else if (date.getUTCDay() === 5) issues.date = 'friday'
-  }
-  return issues
-}
-export function bookingMessage(data: RequestData, copy: Record<Field | 'bookingIntro', string>) {
+
+export function orderMessage(
+  lines: CartLine[],
+  city: string,
+  notes: string,
+  lang: Lang,
+  copy: {
+    orderIntro: string
+    reference: string
+    quantity: string
+    city: string
+    notes: string
+    subtotal: string
+  },
+) {
+  const itemsText = lines.map(({ product, quantity }) => {
+    const parts = [
+      '- ' + product.name[lang],
+      '(' + copy.reference + ': ' + product.reference + ')',
+      '× ' + quantity,
+    ]
+    if (product.priceMAD !== null && !product.example) {
+      parts.push('— ' + formatMAD(product.priceMAD * quantity, lang))
+    }
+    return parts.join(' ')
+  })
+  const priced = lines.filter((l) => l.product.priceMAD !== null && !l.product.example)
+  const total = priced.reduce((sum, l) => sum + (l.product.priceMAD || 0) * l.quantity, 0)
   return [
-    copy.bookingIntro,
-    ...fields.filter((f) => data[f].trim()).map((f) => copy[f] + ': ' + data[f].trim()),
-  ].join('\n')
+    copy.orderIntro,
+    ...itemsText,
+    total > 0 && copy.subtotal + ': ' + formatMAD(total, lang),
+    city.trim() && copy.city + ': ' + city.trim(),
+    notes.trim() && copy.notes + ': ' + notes.trim(),
+  ]
+    .filter(Boolean)
+    .join('\n')
 }

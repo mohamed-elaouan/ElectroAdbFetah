@@ -46,5 +46,53 @@
     "resolution": "HD",
     "priceMAD": 1490,
     "image": "/images/tv-5.webp"
+  },
+  {
+    "slug": "demo-samsung-65-qled",
+    "brand": "Samsung",
+    "inches": 65,
+    "resolution": "4K QLED",
+    "priceMAD": 7490,
+    "image": "/images/tv-6.webp"
+  },
+  {
+    "slug": "demo-lg-55-nanocell",
+    "brand": "LG",
+    "inches": 55,
+    "resolution": "4K NanoCell",
+    "priceMAD": 5290,
+    "image": "/images/tv-7.webp"
+  },
+  {
+    "slug": "demo-hisense-55",
+    "brand": "Hisense",
+    "inches": 55,
+    "resolution": "4K UHD",
+    "priceMAD": 3890,
+    "image": "/images/tv-8.webp"
+  },
+  {
+    "slug": "demo-sony-55",
+    "brand": "Sony",
+    "inches": 55,
+    "resolution": "4K UHD",
+    "priceMAD": 6490,
+    "image": "/images/tv-9.webp"
+  },
+  {
+    "slug": "demo-xiaomi-43",
+    "brand": "Xiaomi",
+    "inches": 43,
+    "resolution": "4K UHD",
+    "priceMAD": 2890,
+    "image": "/images/tv-10.webp"
+  },
+  {
+    "slug": "demo-echolink-32",
+    "brand": "Echolink",
+    "inches": 32,
+    "resolution": "HD",
+    "priceMAD": 1390,
+    "image": "/images/tv-11.webp"
   }
 ]

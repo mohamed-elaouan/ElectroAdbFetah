@@ -7,7 +7,7 @@ import { useLang } from '../i18n'
 export function Meta({ title, description }: { title: string; description?: string }) {
   const { t } = useLang()
   useEffect(() => {
-    document.title = title + ' | ElectroFetah'
+    document.title = title + ' | ElectroAbdFetah'
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', description || title + ' · ' + t.intro)

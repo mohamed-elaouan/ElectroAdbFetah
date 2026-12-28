@@ -1,1 +1,378 @@
-[]
+[
+  {
+    "slug": "lgp-65ru-nu",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "65RU/NU",
+    "priceMAD": 365,
+    "available": true,
+    "featured": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-103",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 65RU/NU",
+      "fr": "Plaque LGP 65RU/NU",
+      "en": "LGP Light Guide Panel 65RU/NU"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 65 بوصة سلسلة RU/NU، يباع كطقم كامل. قارن المرجع والصورة قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 65 pouces séries RU/NU, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 65-inch Samsung RU/NU series TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "65 بوصة", "fr": "65 pouces", "en": "65 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-65nano",
+    "category": "lgp",
+    "brand": "LG",
+    "reference": "65NANO",
+    "priceMAD": 315,
+    "available": true,
+    "featured": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-102",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 65NANO",
+      "fr": "Plaque LGP 65NANO",
+      "en": "LGP Light Guide Panel 65NANO"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات LG 65 بوصة سلسلة NanoCell، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs LG 65 pouces série NanoCell, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 65-inch LG NanoCell TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "65 بوصة", "fr": "65 pouces", "en": "65 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-65au8000",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "65AU8000",
+    "priceMAD": 315,
+    "available": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-101",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 65AU8000",
+      "fr": "Plaque LGP 65AU8000",
+      "en": "LGP Light Guide Panel 65AU8000"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 65 بوصة سلسلة AU8000، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 65 pouces série AU8000, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 65-inch Samsung AU8000 TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "65 بوصة", "fr": "65 pouces", "en": "65 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-58nu",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "58NU",
+    "priceMAD": 340,
+    "available": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-100",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 58NU",
+      "fr": "Plaque LGP 58NU",
+      "en": "LGP Light Guide Panel 58NU"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 58 بوصة سلسلة NU، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 58 pouces série NU, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 58-inch Samsung NU series TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "58 بوصة", "fr": "58 pouces", "en": "58 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-55nu-ru",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "55NU/RU",
+    "priceMAD": 250,
+    "available": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-099",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 55NU/RU",
+      "fr": "Plaque LGP 55NU/RU",
+      "en": "LGP Light Guide Panel 55NU/RU"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 55 بوصة سلسلة NU/RU، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 55 pouces séries NU/RU, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 55-inch Samsung NU/RU series TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "55 بوصة", "fr": "55 pouces", "en": "55 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-55ku7975",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "55KU7975",
+    "priceMAD": 250,
+    "available": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-098",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 55KU7975",
+      "fr": "Plaque LGP 55KU7975",
+      "en": "LGP Light Guide Panel 55KU7975"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 55 بوصة موديل KU7975، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 55 pouces modèle KU7975, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 55-inch Samsung KU7975 TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "55 بوصة", "fr": "55 pouces", "en": "55 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-55js9990",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "55JS9990",
+    "priceMAD": 290,
+    "available": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-097",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 55JS9990",
+      "fr": "Plaque LGP 55JS9990",
+      "en": "LGP Light Guide Panel 55JS9990"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 55 بوصة موديل JS9990، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 55 pouces modèle JS9990, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 55-inch Samsung JS9990 TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "55 بوصة", "fr": "55 pouces", "en": "55 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-55au8000-55bu8000",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "55AU8000 / 55BU8000",
+    "priceMAD": 250,
+    "available": true,
+    "featured": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-096",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 55AU8000 / 55BU8000",
+      "fr": "Plaque LGP 55AU8000 / 55BU8000",
+      "en": "LGP Light Guide Panel 55AU8000 / 55BU8000"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 55 بوصة سلسلة AU8000 وBU8000، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 55 pouces séries AU8000 et BU8000, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 55-inch Samsung AU8000 and BU8000 TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "55 بوصة", "fr": "55 pouces", "en": "55 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-50nu-ru",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "50NU/RU",
+    "priceMAD": 225,
+    "available": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-095",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 50NU/RU",
+      "fr": "Plaque LGP 50NU/RU",
+      "en": "LGP Light Guide Panel 50NU/RU"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 50 بوصة سلسلة NU/RU، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 50 pouces séries NU/RU, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 50-inch Samsung NU/RU series TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "50 بوصة", "fr": "50 pouces", "en": "50 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-49ru-nu",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "49RU/NU",
+    "priceMAD": 215,
+    "available": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-094",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 49RU/NU",
+      "fr": "Plaque LGP 49RU/NU",
+      "en": "LGP Light Guide Panel 49RU/NU"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 49 بوصة سلسلة RU/NU، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 49 pouces séries RU/NU, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 49-inch Samsung RU/NU series TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "49 بوصة", "fr": "49 pouces", "en": "49 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-49ku7",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "49KU7",
+    "priceMAD": 215,
+    "available": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-093",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 49KU7",
+      "fr": "Plaque LGP 49KU7",
+      "en": "LGP Light Guide Panel 49KU7"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 49 بوصة سلسلة KU7، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 49 pouces série KU7, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 49-inch Samsung KU7 series TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "49 بوصة", "fr": "49 pouces", "en": "49 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  },
+  {
+    "slug": "lgp-43ru-nu",
+    "category": "lgp",
+    "brand": "Samsung",
+    "reference": "43RU/NU",
+    "priceMAD": 175,
+    "available": true,
+    "featured": true,
+    "added": "2026-12-28",
+    "images": ["/images/lgp-panel.svg"],
+    "source": "electrolembarki.ma/products/catalog-2026-092",
+    "name": {
+      "ar": "لوح توزيع الضوء LGP 43RU/NU",
+      "fr": "Plaque LGP 43RU/NU",
+      "en": "LGP Light Guide Panel 43RU/NU"
+    },
+    "description": {
+      "ar": "لوح توزيع الضوء (LGP) لتلفازات سامسونج 43 بوصة سلسلة RU/NU، يباع كطقم كامل. قارن المرجع قبل الطلب؛ نؤكد التوفر وتكلفة التوصيل عبر واتساب.",
+      "fr": "Plaque de diffusion de lumière (LGP) pour téléviseurs Samsung 43 pouces séries RU/NU, vendue en kit complet. Comparez la référence avant de commander ; nous confirmons le stock et la livraison sur WhatsApp.",
+      "en": "Light guide panel (LGP) for 43-inch Samsung RU/NU series TVs, sold as a full kit. Compare the reference before ordering; we confirm stock and delivery on WhatsApp."
+    },
+    "specifications": [
+      {
+        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
+        "value": { "ar": "43 بوصة", "fr": "43 pouces", "en": "43 inches" }
+      },
+      {
+        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
+        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+      }
+    ]
+  }
+]

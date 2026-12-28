@@ -2,12 +2,13 @@ import { useLayoutEffect, useRef, useState, useEffect, type ReactNode } from 're
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   ChevronDown,
+  ClipboardList,
   Globe2,
   Menu,
   X,
   House,
   ShoppingBag,
-  Wrench,
+  ShoppingCart,
   Info,
   MapPin,
   Search,
@@ -15,21 +16,24 @@ import {
 } from 'lucide-react'
 import { languages, business, whatsapp, type Lang } from '../domain'
 import { useLang } from '../i18n'
+import { useCart } from '../cart'
 import { SearchBar, WhatsAppIcon, BusinessInfo } from './Shared'
 
 function Logo() {
   const { t } = useLang()
   return (
-    <Link to="/" aria-label={'ElectroFetah · ' + t.home} className="logo">
+    <Link to="/" aria-label={'ElectroAbdFetah · ' + t.home} className="logo">
       <img src="/mark.svg" width="49" height="42" alt="" />
       <span dir="ltr">
-        Electro<b>Fetah</b>
+        Electro<b>AbdFetah</b>
       </span>
     </Link>
   )
 }
+
 export default function Layout({ children }: { children: ReactNode }) {
   const { lang, t, select } = useLang(),
+    { count } = useCart(),
     loc = useLocation()
   const [panel, setPanel] = useState<'menu' | 'search' | null>(null)
   const open = panel === 'menu'
@@ -42,7 +46,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     { path: '/', label: t.home, icon: House },
     { path: '/products', label: t.products, icon: ShoppingBag },
     { path: '/categories', label: t.categories, icon: LayoutGrid },
-    { path: '/home-repair', label: t.repair, icon: Wrench },
+    { path: '/how-to-order', label: t.howToOrder, icon: ClipboardList },
     { path: '/about', label: t.about, icon: Info },
     { path: '/contact', label: t.contact, icon: MapPin },
   ]
@@ -147,10 +151,15 @@ export default function Layout({ children }: { children: ReactNode }) {
             <div id="shop-search" hidden={!searching}>
               <SearchBar />
               <div className="shortcuts">
-                <Link to="/products?category=televisions">{t.televisions}</Link>
+                <Link to="/products?category=lgp">{t.lgp}</Link>
                 <Link to="/products?category=motherboards">{t.motherboards}</Link>
+                <Link to="/products?category=televisions">{t.televisions}</Link>
               </div>
             </div>
+            <Link to="/cart" className="cart-link" aria-label={t.cart + (count ? ' (' + count + ')' : '')}>
+              <ShoppingCart size={20} />
+              {count > 0 && <span className="cart-badge">{count}</span>}
+            </Link>
             <label className="language">
               <Globe2 size={19} />
               <span lang={lang}>{languages[lang]}</span>
@@ -183,7 +192,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <div>
               <Logo />
               <p>
-                {t.parts} {t.headline}
+                {t.parts} {t.homeSecond}
               </p>
               <a className="phone" href={whatsapp(t.hello)} target="_blank" rel="noreferrer">
                 <WhatsAppIcon />
@@ -197,17 +206,22 @@ export default function Layout({ children }: { children: ReactNode }) {
                   {label}
                 </Link>
               ))}
+              <Link to="/cart">{t.cart}</Link>
             </div>
             <div>
               <h3>{t.info}</h3>
+              <Link to="/how-to-order">{t.howToOrder}</Link>
               <Link to="/delivery">{t.delivery}</Link>
               <Link to="/returns">{t.returns}</Link>
+              <Link to="/warranty">{t.warranty}</Link>
               <Link to="/faq">{t.faq}</Link>
+              <Link to="/privacy">{t.privacy}</Link>
+              <Link to="/terms">{t.terms}</Link>
             </div>
             <BusinessInfo />
           </div>
           <div className="copyright">
-            <bdi>© {new Date().getFullYear()} ElectroFetah</bdi> · {t.rights}
+            <bdi>© {new Date().getFullYear()} ElectroAbdFetah</bdi> · {t.rights}
           </div>
         </div>
       </footer>
