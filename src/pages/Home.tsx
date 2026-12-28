@@ -211,7 +211,10 @@ export default function Home() {
         </div>
       </div>
       <div className="wrap section">
-        <BrandDirectory />
+        <ProductGrid title={t.sampleTVs} note={t.sampleNote} items={examples} />
+        <div className="mt-14">
+          <BrandDirectory />
+        </div>
         <div className="section-heading mt-10">
           <h2>{t.discover}</h2>
           <Link to="/categories">{t.categories}</Link>
@@ -220,13 +223,12 @@ export default function Home() {
           <LgpCard />
           <BoardCard />
         </div>
+        <ProductGrid title={t.sampleBoards} note={t.sampleBoardNote} items={exampleBoards} />
         <ProductGrid title={t.featured} items={items.filter((p) => p.featured).slice(0, 6)} />
         <ProductGrid
           title={t.latest}
           items={filterProducts(items, new URLSearchParams(), lang).slice(0, 6)}
         />
-        <ProductGrid title={t.sampleBoards} note={t.sampleBoardNote} items={exampleBoards} />
-        <ProductGrid title={t.sampleTVs} note={t.sampleNote} items={examples} />
         <OrderServices />
         <InfoCards />
       </div>

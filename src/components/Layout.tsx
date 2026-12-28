@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   ChevronDown,
   ClipboardList,
+  Clock3,
   Globe2,
   Menu,
   X,
@@ -12,6 +13,7 @@ import {
   Info,
   MapPin,
   Search,
+  Truck,
   LayoutGrid,
 } from 'lucide-react'
 import { languages, business, whatsapp, type Lang } from '../domain'
@@ -36,6 +38,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     { count } = useCart(),
     loc = useLocation()
   const [panel, setPanel] = useState<'menu' | 'search' | null>(null)
+  const [scrolled, setScrolled] = useState(false)
   const open = panel === 'menu'
   const searching = panel === 'search'
   const searchButton = useRef<HTMLButtonElement>(null)
@@ -58,13 +61,23 @@ export default function Layout({ children }: { children: ReactNode }) {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [loc.key])
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  useEffect(() => {
     // Leave links and form controls at the lower corner accessible while scrolling.
     const button = floating.current!
     function avoidOverlap() {
       const compact = window.innerWidth <= 680
+      if (compact) {
+        button.hidden = true
+        return
+      }
       const left = document.documentElement.dir === 'rtl'
-      const x = compact ? 40 : 55
-      const y = window.innerHeight - (compact ? 41 : 55)
+      const x = 55
+      const y = window.innerHeight - 55
       const center = left ? x : window.innerWidth - x
       button.hidden = [-18, 0, 18].some((dx) =>
         [-18, 0, 18].some((dy) =>
@@ -104,8 +117,33 @@ export default function Layout({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">
         {t.skip}
       </a>
+      <div className="topbar">
+        <div className="wrap topbar-inner">
+          <div className="topbar-items">
+            <span>
+              <Truck size={14} />
+              {t.tickDelivery}
+            </span>
+            <span>
+              <MapPin size={14} />
+              {t.location}
+            </span>
+            <span>
+              <Clock3 size={14} />
+              {t.days} · <bdi dir="ltr">{business.hours}</bdi>
+            </span>
+          </div>
+          <a className="topbar-wa" href={whatsapp(t.hello)} target="_blank" rel="noreferrer">
+            <WhatsAppIcon size={14} />
+            <span>{t.support}</span>
+            <bdi dir="ltr">{business.display}</bdi>
+          </a>
+        </div>
+      </div>
+      {panel && <div className="nav-backdrop" aria-hidden="true" onClick={() => setPanel(null)} />}
       <header
         ref={header}
+        className={scrolled ? 'scrolled' : undefined}
         onBlur={(e) => {
           if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPanel(null)
         }}
@@ -136,6 +174,35 @@ export default function Layout({ children }: { children: ReactNode }) {
                 {label}
               </NavLink>
             ))}
+            <div className="drawer-extra">
+              <div className="drawer-langs" role="group" aria-label={t.language}>
+                {Object.entries(languages).map(([key, value]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    lang={key}
+                    className={lang === key ? 'active' : undefined}
+                    onClick={() => {
+                      select(key as Lang)
+                      setPanel(null)
+                    }}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+              <a
+                className="drawer-wa"
+                href={whatsapp(t.hello)}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setPanel(null)}
+              >
+                <WhatsAppIcon size={19} />
+                <span>{t.chat}</span>
+                <bdi dir="ltr">{business.display}</bdi>
+              </a>
+            </div>
           </nav>
           <div className="tools">
             <button
@@ -156,10 +223,14 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <Link to="/products?category=televisions">{t.televisions}</Link>
               </div>
             </div>
-            <Link to="/cart" className="cart-link" aria-label={t.cart + (count ? ' (' + count + ')' : '')}>
+            <NavLink
+              to="/cart"
+              className="cart-link"
+              aria-label={t.cart + (count ? ' (' + count + ')' : '')}
+            >
               <ShoppingCart size={20} />
               {count > 0 && <span className="cart-badge">{count}</span>}
-            </Link>
+            </NavLink>
             <label className="language">
               <Globe2 size={19} />
               <span lang={lang}>{languages[lang]}</span>
@@ -225,6 +296,31 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
+      <div className="mobile-bar" role="region" aria-label={t.links}>
+        <NavLink to="/" end>
+          <House size={20} strokeWidth={1.9} />
+          <span>{t.home}</span>
+        </NavLink>
+        <NavLink to="/products">
+          <ShoppingBag size={20} strokeWidth={1.9} />
+          <span>{t.products}</span>
+        </NavLink>
+        <NavLink to="/categories">
+          <LayoutGrid size={20} strokeWidth={1.9} />
+          <span>{t.categories}</span>
+        </NavLink>
+        <NavLink to="/cart" className="mobile-bar-cart">
+          <span className="mobile-bar-icon">
+            <ShoppingCart size={20} strokeWidth={1.9} />
+            {count > 0 && <em className="mobile-bar-badge">{count}</em>}
+          </span>
+          <span>{t.cart}</span>
+        </NavLink>
+        <a className="mobile-bar-wa" href={whatsapp(t.hello)} target="_blank" rel="noreferrer">
+          <WhatsAppIcon size={20} />
+          <span>{t.wa}</span>
+        </a>
+      </div>
       <a
         ref={floating}
         className="floating"
