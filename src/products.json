@@ -4,11 +4,13 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "65RU/NU",
-    "priceMAD": 365,
+    "priceMAD": null,
     "available": true,
     "featured": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-103",
     "name": {
       "ar": "لوح توزيع الضوء LGP 65RU/NU",
@@ -22,12 +24,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "65 بوصة", "fr": "65 pouces", "en": "65 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "65 بوصة",
+          "fr": "65 pouces",
+          "en": "65 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -36,11 +54,13 @@
     "category": "lgp",
     "brand": "LG",
     "reference": "65NANO",
-    "priceMAD": 315,
+    "priceMAD": null,
     "available": true,
     "featured": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-102",
     "name": {
       "ar": "لوح توزيع الضوء LGP 65NANO",
@@ -54,12 +74,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "65 بوصة", "fr": "65 pouces", "en": "65 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "65 بوصة",
+          "fr": "65 pouces",
+          "en": "65 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -68,10 +104,12 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "65AU8000",
-    "priceMAD": 315,
+    "priceMAD": null,
     "available": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-101",
     "name": {
       "ar": "لوح توزيع الضوء LGP 65AU8000",
@@ -85,12 +123,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "65 بوصة", "fr": "65 pouces", "en": "65 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "65 بوصة",
+          "fr": "65 pouces",
+          "en": "65 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -99,10 +153,12 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "58NU",
-    "priceMAD": 340,
+    "priceMAD": null,
     "available": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-100",
     "name": {
       "ar": "لوح توزيع الضوء LGP 58NU",
@@ -116,12 +172,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "58 بوصة", "fr": "58 pouces", "en": "58 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "58 بوصة",
+          "fr": "58 pouces",
+          "en": "58 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -130,10 +202,12 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "55NU/RU",
-    "priceMAD": 250,
+    "priceMAD": null,
     "available": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-099",
     "name": {
       "ar": "لوح توزيع الضوء LGP 55NU/RU",
@@ -147,12 +221,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "55 بوصة", "fr": "55 pouces", "en": "55 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "55 بوصة",
+          "fr": "55 pouces",
+          "en": "55 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -161,10 +251,12 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "55KU7975",
-    "priceMAD": 250,
+    "priceMAD": null,
     "available": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-098",
     "name": {
       "ar": "لوح توزيع الضوء LGP 55KU7975",
@@ -178,12 +270,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "55 بوصة", "fr": "55 pouces", "en": "55 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "55 بوصة",
+          "fr": "55 pouces",
+          "en": "55 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -192,10 +300,12 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "55JS9990",
-    "priceMAD": 290,
+    "priceMAD": null,
     "available": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-097",
     "name": {
       "ar": "لوح توزيع الضوء LGP 55JS9990",
@@ -209,12 +319,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "55 بوصة", "fr": "55 pouces", "en": "55 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "55 بوصة",
+          "fr": "55 pouces",
+          "en": "55 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -223,11 +349,13 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "55AU8000 / 55BU8000",
-    "priceMAD": 250,
+    "priceMAD": null,
     "available": true,
     "featured": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-096",
     "name": {
       "ar": "لوح توزيع الضوء LGP 55AU8000 / 55BU8000",
@@ -241,12 +369,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "55 بوصة", "fr": "55 pouces", "en": "55 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "55 بوصة",
+          "fr": "55 pouces",
+          "en": "55 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -255,10 +399,12 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "50NU/RU",
-    "priceMAD": 225,
+    "priceMAD": null,
     "available": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-095",
     "name": {
       "ar": "لوح توزيع الضوء LGP 50NU/RU",
@@ -272,12 +418,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "50 بوصة", "fr": "50 pouces", "en": "50 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "50 بوصة",
+          "fr": "50 pouces",
+          "en": "50 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -286,10 +448,12 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "49RU/NU",
-    "priceMAD": 215,
+    "priceMAD": null,
     "available": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-094",
     "name": {
       "ar": "لوح توزيع الضوء LGP 49RU/NU",
@@ -303,12 +467,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "49 بوصة", "fr": "49 pouces", "en": "49 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "49 بوصة",
+          "fr": "49 pouces",
+          "en": "49 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -317,10 +497,12 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "49KU7",
-    "priceMAD": 215,
+    "priceMAD": null,
     "available": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-093",
     "name": {
       "ar": "لوح توزيع الضوء LGP 49KU7",
@@ -334,12 +516,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "49 بوصة", "fr": "49 pouces", "en": "49 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "49 بوصة",
+          "fr": "49 pouces",
+          "en": "49 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   },
@@ -348,11 +546,13 @@
     "category": "lgp",
     "brand": "Samsung",
     "reference": "43RU/NU",
-    "priceMAD": 175,
+    "priceMAD": null,
     "available": true,
     "featured": true,
     "added": "2026-12-28",
-    "images": ["/images/lgp-panel.svg"],
+    "images": [
+      "/images/lgp-panel.svg"
+    ],
     "source": "electrolembarki.ma/products/catalog-2026-092",
     "name": {
       "ar": "لوح توزيع الضوء LGP 43RU/NU",
@@ -366,12 +566,28 @@
     },
     "specifications": [
       {
-        "label": { "ar": "حجم الشاشة", "fr": "Diagonale", "en": "Screen size" },
-        "value": { "ar": "43 بوصة", "fr": "43 pouces", "en": "43 inches" }
+        "label": {
+          "ar": "حجم الشاشة",
+          "fr": "Diagonale",
+          "en": "Screen size"
+        },
+        "value": {
+          "ar": "43 بوصة",
+          "fr": "43 pouces",
+          "en": "43 inches"
+        }
       },
       {
-        "label": { "ar": "البيع", "fr": "Vendu en", "en": "Sold as" },
-        "value": { "ar": "طقم كامل", "fr": "Kit complet", "en": "Full kit" }
+        "label": {
+          "ar": "البيع",
+          "fr": "Vendu en",
+          "en": "Sold as"
+        },
+        "value": {
+          "ar": "طقم كامل",
+          "fr": "Kit complet",
+          "en": "Full kit"
+        }
       }
     ]
   }

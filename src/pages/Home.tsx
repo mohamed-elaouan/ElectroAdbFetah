@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import {
-  Boxes,
   Check,
   ClipboardCheck,
   Store,
@@ -14,6 +13,7 @@ import {
   ScanSearch,
   ShieldCheck,
   Truck,
+  Wrench,
 } from 'lucide-react'
 import { useLang } from '../i18n'
 import { Chat, Meta, PageTitle, StorePhoto, StoreMap, BusinessInfo } from '../components/Shared'
@@ -95,7 +95,7 @@ export function Help() {
 function OrderServices() {
   const { t } = useLang()
   const services = [
-    { icon: Boxes, title: t.bulk, text: t.bulkText, path: '/products' },
+    { icon: Wrench, title: t.repairTitle, text: t.repairText, path: '/contact' },
     { icon: ClipboardCheck, title: t.payment, text: t.paymentText, path: '/delivery#payment' },
     { icon: Store, title: t.pickup, text: t.pickupText, path: '/delivery#pickup' },
   ]
@@ -182,8 +182,8 @@ export default function Home() {
                 <LayoutGrid size={20} />
                 {t.explore}
               </Link>
-              <Chat message={t.inquiry} variant="outline">
-                {t.askHelp}
+              <Chat message={t.repairMessage} variant="outline">
+                {t.repairCta}
               </Chat>
             </div>
             <ul className="hero-ticks">

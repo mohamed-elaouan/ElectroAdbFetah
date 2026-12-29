@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ChevronDown, FileText, ShieldCheck, Truck } from 'lucide-react'
-import { business } from '../domain'
+import { business, whatsapp } from '../domain'
 import { useLang } from '../i18n'
-import { BusinessInfo, Chat, PageTitle, StorePhoto, StoreMap } from '../components/Shared'
+import { BusinessInfo, Chat, PageTitle, StorePhoto, StoreMap, WhatsAppIcon } from '../components/Shared'
 
 type InfoPage = 'about' | 'contact' | 'faq' | 'returns' | 'delivery' | 'warranty' | 'privacy' | 'terms'
 
@@ -93,15 +93,33 @@ export default function Info({ page }: { page: InfoPage }) {
               )}
             </>
           )}
-          <div className="mt-7">
+          <div className="actions mt-7">
             <Chat message={t.hello + ' ' + t[page]} />
+            {(page === 'contact' || page === 'faq') && (
+              <Chat message={t.repairMessage} variant="secondary">
+                {t.repairCta}
+              </Chat>
+            )}
           </div>
         </article>
         <aside className="panel">
           {(page === 'about' || page === 'contact') && <StoreMap />}
           <BusinessInfo />
           <h3 className="mt-6">{t.wa}</h3>
-          <bdi dir="ltr">{business.display}</bdi>
+          <div className="info-phones">
+            {business.phones.map(({ phone, display }) => (
+              <a
+                key={phone}
+                className="info-phone"
+                href={whatsapp(t.hello, phone)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <WhatsAppIcon size={18} />
+                <bdi dir="ltr">{display}</bdi>
+              </a>
+            ))}
+          </div>
         </aside>
       </div>
     </>

@@ -41,11 +41,12 @@ function Photo({ src, alt }: { src: string; alt: string }) {
 
 function Price({ item }: { item: Product }) {
   const { lang, t } = useLang()
+  const hasExamplePrice = Boolean(item.example && item.priceMAD !== null)
   return (
     <div className="price">
       <strong>{item.priceMAD === null ? t.price : formatMAD(item.priceMAD, lang)}</strong>
-      <span className={item.example ? 'sample-tag' : undefined}>
-        {item.example
+      <span className={hasExamplePrice ? 'sample-tag' : undefined}>
+        {hasExamplePrice
           ? t.examplePrice
           : item.available === null
             ? t.check
@@ -171,7 +172,7 @@ export function Products() {
           aria-label={label}
           value={params.get(key) || ''}
           onChange={(e) => {
-            const next = new URLSearchParams(params)
+            const next = new URLSearchParams(window.location.search)
             if (e.target.value) next.set(key, e.target.value)
             else next.delete(key)
             setParams(next)
@@ -200,7 +201,7 @@ export function Products() {
     .join('\n')
 
   function setCategory(cat: string) {
-    const next = new URLSearchParams(params)
+    const next = new URLSearchParams(window.location.search)
     if (cat) next.set('category', cat)
     else next.delete('category')
     setParams(next)

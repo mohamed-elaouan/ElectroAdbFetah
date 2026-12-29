@@ -62,6 +62,8 @@ try {
       assert.ok((await page.locator('footer').innerText()).includes(copy.friday))
       assert.ok((await page.locator('footer').innerText()).includes('09:00–20:00'))
       assert.ok((await page.locator('footer').innerText()).includes('ElectroAbdFetah'))
+      assert.ok((await page.locator('footer').innerText()).includes('+212 693 401 444'))
+      assert.ok((await page.locator('footer').innerText()).includes('+212 624 404 981'))
       const urls = await page.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
       assert.ok(
         urls.every(
@@ -70,7 +72,8 @@ try {
             (h === pin ||
               h.startsWith('/') ||
               h.startsWith('#') ||
-              h.startsWith('https://wa.me/212693401444?text=')),
+              h.startsWith('https://wa.me/212693401444?text=') ||
+              h.startsWith('https://wa.me/212624404981?text=')),
         ),
       )
       await page.evaluate(() =>
@@ -104,21 +107,22 @@ try {
           await page.locator('.product').count(),
           examples.length + demoBoards.length + inventory.length,
         )
-        assert.equal(
-          await page.locator('.product .sample-tag').count(),
-          examples.length + demoBoards.length,
-        )
+        assert.equal(await page.locator('.product .sample-tag').count(), examples.length)
         await page.locator('.filters select').first().selectOption('lgp')
         await page.waitForFunction(() => document.querySelectorAll('.product').length === 12)
+        assert.equal(await page.locator('.product .price strong').first().innerText(), copy.price)
+        await page.locator('.filters select').first().selectOption('televisions')
+        await page.waitForURL(/category=televisions/)
         await page.locator('.filters select').last().selectOption('asc')
         await page.waitForFunction(
-          () => document.querySelector('.product')?.getAttribute('href') === '/products/lgp-43ru-nu',
+          () => document.querySelector('.product')?.getAttribute('href') === '/products/demo-echolink-32',
         )
-        // Check a sample motherboard detail page
+        // Check a sample motherboard detail page (no price & no "example price" tag)
         const board = demoBoards[0]
         await page.goto(origin + 'products/' + board.slug)
         await page.locator('.detail').waitFor()
-        assert.equal(await page.locator('.detail .sample-tag').innerText(), copy.examplePrice)
+        assert.equal(await page.locator('.detail .sample-tag').count(), 0)
+        assert.equal(await page.locator('.detail .price strong').innerText(), copy.price)
         const boardMsg = new URL(await page.locator('.detail a.btn').getAttribute('href')).searchParams.get(
           'text',
         )

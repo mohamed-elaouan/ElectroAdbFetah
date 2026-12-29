@@ -3,6 +3,10 @@ export type Lang = keyof typeof languages
 type LocalText = Record<Lang, string>
 export const business = {
   phone: '212693401444',
+  phones: [
+    { phone: '212693401444', display: '+212 693 401 444' },
+    { phone: '212624404981', display: '+212 624 404 981' },
+  ],
   map: 'https://maps.app.goo.gl/rqGY6bpxyzchVYwA9',
   coordinates: '32.3384113,-6.3552824',
   display: '+212 693 401 444',
@@ -31,8 +35,8 @@ export interface Product {
   added: string
   source: string
 }
-export const whatsapp = (message: string) =>
-  'https://wa.me/' + business.phone + '?text=' + encodeURIComponent(message)
+export const whatsapp = (message: string, phone = business.phone) =>
+  'https://wa.me/' + phone + '?text=' + encodeURIComponent(message)
 
 export const formatMAD = (amount: number, lang: Lang) =>
   new Intl.NumberFormat(lang + '-MA', {

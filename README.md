@@ -1,6 +1,6 @@
 # ElectroAbdFetah
 
-Arabic-first TV spare parts storefront in Beni Mellal (wholesale & retail) with nationwide delivery across Morocco and store pickup. The static frontend lets customers browse parts, build a cart, and generate WhatsApp order or inquiry drafts. Customers send the drafts themselves. Delivery, stock, and final totals require confirmation by the shop. ElectroAbdFetah sells parts only and does not offer home repair visits.
+Arabic-first TV and electrical appliance repair shop & TV spare parts storefront in Beni Mellal, with nationwide parts delivery across Morocco and store pickup. Repairs are carried out in the shop on Rue Al Baroudi (no home repair visits). The static frontend lets customers browse parts and examples, build a cart, and generate WhatsApp order or repair inquiry drafts. Customers send the drafts themselves. Delivery, stock, and final totals require confirmation by the shop.
 
 ## Development
 

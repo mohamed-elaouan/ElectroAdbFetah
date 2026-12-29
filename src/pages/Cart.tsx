@@ -92,9 +92,9 @@ export default function Cart() {
               </Link>
             </div>
             <aside className="panel cart-summary">
-              <h2>{t.subtotal}</h2>
+              <h2>{subtotal > 0 ? t.subtotal : t.payment}</h2>
               {subtotal > 0 && <strong className="cart-total">{formatMAD(subtotal, lang)}</strong>}
-              <p className="cart-hint">{t.subtotalHint}</p>
+              <p className="cart-hint">{subtotal > 0 ? t.subtotalHint : t.paymentText}</p>
               <div className="field-grid">
                 <label className="wide">
                   <span>{t.city}</span>

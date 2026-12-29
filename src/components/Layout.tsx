@@ -133,11 +133,21 @@ export default function Layout({ children }: { children: ReactNode }) {
               {t.days} · <bdi dir="ltr">{business.hours}</bdi>
             </span>
           </div>
-          <a className="topbar-wa" href={whatsapp(t.hello)} target="_blank" rel="noreferrer">
-            <WhatsAppIcon size={14} />
-            <span>{t.support}</span>
-            <bdi dir="ltr">{business.display}</bdi>
-          </a>
+          <div className="topbar-phones">
+            {business.phones.map(({ phone, display }, i) => (
+              <a
+                key={phone}
+                className="topbar-wa"
+                href={whatsapp(t.hello, phone)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <WhatsAppIcon size={14} />
+                {i === 0 && <span>{t.support}</span>}
+                <bdi dir="ltr">{display}</bdi>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       {panel && <div className="nav-backdrop" aria-hidden="true" onClick={() => setPanel(null)} />}
@@ -191,17 +201,22 @@ export default function Layout({ children }: { children: ReactNode }) {
                   </button>
                 ))}
               </div>
-              <a
-                className="drawer-wa"
-                href={whatsapp(t.hello)}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setPanel(null)}
-              >
-                <WhatsAppIcon size={19} />
-                <span>{t.chat}</span>
-                <bdi dir="ltr">{business.display}</bdi>
-              </a>
+              <div className="drawer-wa-list">
+                {business.phones.map(({ phone, display }, i) => (
+                  <a
+                    key={phone}
+                    className={i === 0 ? 'drawer-wa' : 'drawer-wa secondary'}
+                    href={whatsapp(t.hello, phone)}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setPanel(null)}
+                  >
+                    <WhatsAppIcon size={18} />
+                    <span>{t.chat}</span>
+                    <bdi dir="ltr">{display}</bdi>
+                  </a>
+                ))}
+              </div>
             </div>
           </nav>
           <div className="tools">
@@ -265,10 +280,20 @@ export default function Layout({ children }: { children: ReactNode }) {
               <p>
                 {t.parts} {t.homeSecond}
               </p>
-              <a className="phone" href={whatsapp(t.hello)} target="_blank" rel="noreferrer">
-                <WhatsAppIcon />
-                <bdi dir="ltr">{business.display}</bdi>
-              </a>
+              <div className="footer-phones">
+                {business.phones.map(({ phone, display }) => (
+                  <a
+                    key={phone}
+                    className="phone"
+                    href={whatsapp(t.hello, phone)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <WhatsAppIcon />
+                    <bdi dir="ltr">{display}</bdi>
+                  </a>
+                ))}
+              </div>
             </div>
             <div>
               <h3>{t.links}</h3>

@@ -23,9 +23,9 @@ export const exampleBoards: Product[] = demoBoards.map(
       en: brand + ' Motherboard ' + reference,
     },
     description: {
-      ar: 'مثال توضيحي للوحة أم ' + brand + ' بسعر افتراضي. أرسل موديل تلفازك وصورة اللوحة الأصلية عبر واتساب للتحقق من التوافق والتوفر والسعر الفعلي.',
-      fr: 'Exemple de carte mère ' + brand + ' à prix indicatif. Envoyez le modèle du téléviseur et une photo de la carte d’origine sur WhatsApp pour confirmer la compatibilité, le stock et le prix réel.',
-      en: 'Example ' + brand + ' TV motherboard with illustrative pricing. Send your TV model and a photo of the original board on WhatsApp to confirm compatibility, stock and actual price.',
+      ar: 'مثال توضيحي للوحة أم ' + brand + '. أرسل موديل تلفازك وصورة اللوحة الأصلية عبر واتساب للتحقق من التوافق والتوفر والسعر.',
+      fr: 'Exemple de carte mère ' + brand + '. Envoyez le modèle du téléviseur et une photo de la carte d’origine sur WhatsApp pour confirmer la compatibilité, le stock et le prix.',
+      en: 'Example ' + brand + ' TV motherboard. Send your TV model and a photo of the original board on WhatsApp to confirm compatibility, stock and price.',
     },
     specifications: [
       {

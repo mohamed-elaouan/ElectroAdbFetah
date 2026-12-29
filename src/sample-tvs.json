@@ -4,7 +4,7 @@
     "brand": "Samsung",
     "inches": 55,
     "resolution": "4K UHD",
-    "priceMAD": 4490,
+    "priceMAD": 3145,
     "image": "/images/tv-0.webp"
   },
   {
@@ -12,7 +12,7 @@
     "brand": "LG",
     "inches": 65,
     "resolution": "4K UHD",
-    "priceMAD": 6790,
+    "priceMAD": 4755,
     "image": "/images/tv-1.webp"
   },
   {
@@ -20,7 +20,7 @@
     "brand": "TCL",
     "inches": 50,
     "resolution": "4K UHD",
-    "priceMAD": 3490,
+    "priceMAD": 2445,
     "image": "/images/tv-2.webp"
   },
   {
@@ -28,7 +28,7 @@
     "brand": "Vestel",
     "inches": 43,
     "resolution": "Full HD",
-    "priceMAD": 2490,
+    "priceMAD": 1745,
     "image": "/images/tv-3.webp"
   },
   {
@@ -36,7 +36,7 @@
     "brand": "Vision",
     "inches": 43,
     "resolution": "Full HD",
-    "priceMAD": 2190,
+    "priceMAD": 1535,
     "image": "/images/tv-4.webp"
   },
   {
@@ -44,7 +44,7 @@
     "brand": "MGS",
     "inches": 32,
     "resolution": "HD",
-    "priceMAD": 1490,
+    "priceMAD": 1045,
     "image": "/images/tv-5.webp"
   },
   {
@@ -52,7 +52,7 @@
     "brand": "Samsung",
     "inches": 65,
     "resolution": "4K QLED",
-    "priceMAD": 7490,
+    "priceMAD": 5245,
     "image": "/images/tv-6.webp"
   },
   {
@@ -60,7 +60,7 @@
     "brand": "LG",
     "inches": 55,
     "resolution": "4K NanoCell",
-    "priceMAD": 5290,
+    "priceMAD": 3705,
     "image": "/images/tv-7.webp"
   },
   {
@@ -68,7 +68,7 @@
     "brand": "Hisense",
     "inches": 55,
     "resolution": "4K UHD",
-    "priceMAD": 3890,
+    "priceMAD": 2725,
     "image": "/images/tv-8.webp"
   },
   {
@@ -76,7 +76,7 @@
     "brand": "Sony",
     "inches": 55,
     "resolution": "4K UHD",
-    "priceMAD": 6490,
+    "priceMAD": 4545,
     "image": "/images/tv-9.webp"
   },
   {
@@ -84,7 +84,7 @@
     "brand": "Xiaomi",
     "inches": 43,
     "resolution": "4K UHD",
-    "priceMAD": 2890,
+    "priceMAD": 2025,
     "image": "/images/tv-10.webp"
   },
   {
@@ -92,7 +92,7 @@
     "brand": "Echolink",
     "inches": 32,
     "resolution": "HD",
-    "priceMAD": 1390,
+    "priceMAD": 975,
     "image": "/images/tv-11.webp"
   }
 ]
