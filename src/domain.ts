@@ -18,7 +18,7 @@ export const business = {
     en: 'Rue Al Baroudi, Beni Mellal, Morocco',
   },
 }
-export const categories = ['televisions', 'motherboards', 'lgp'] as const
+export const categories = ['televisions', 'motherboards'] as const
 export interface Product {
   example?: boolean
   slug: string

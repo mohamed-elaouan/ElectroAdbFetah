@@ -12,13 +12,13 @@ Run `npm run build` for type checking and production output in `dist/`. Run `npm
 
 - Edit the phone, hours, address and time zone in `src/domain.ts`. Keep the Friday rule and translated opening schedule in sync.
 - Edit all three dictionaries under `src/locales/` together. Language preference and cart contents are saved locally in the browser.
-- Inventory lives in `src/products.json` using the `Product` type in `src/domain.ts`. Currently includes 12 LGP light-guide panel kits (excluding backlight kits). Add verified motherboard entries to `src/products.json` as stock is published. Store product media under `public/images/`.
+- Inventory lives in `src/products.json` using the `Product` type in `src/domain.ts`. Add verified motherboard or TV entries to `src/products.json` as stock is published. Store product media under `public/images/`.
 - Use unique lowercase URL slugs with hyphens, a source reference, a verified brand and part number, and a YYYY-MM-DD listing date in `added`. Supply localized names and descriptions for `ar`, `fr` and `en`. Use `null` for unconfirmed price or availability.
 - Mark selected items with `featured`. The homepage derives the newest items from listing dates. Rebuild and deploy after inventory changes. No stock synchronization runs in the background.
 
 ## Reference catalog
 
-The extraction snapshot in [data/reference.json](data/reference.json) records the electrolembarki.ma review, including the 12 LGP panel kits (backlight categories excluded), the empty motherboard collections, and the store's service/policy structure. The extracted reference file stays outside the public build.
+The extraction snapshot in [data/reference.json](data/reference.json) records the electrolembarki.ma review (excluding backlight and LGP categories) and the store's service/policy structure. The extracted reference file stays outside the public build.
 
 ## Example TVs and location
 

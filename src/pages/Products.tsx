@@ -190,7 +190,6 @@ export function Products() {
   }
   const activeCat = params.get('category') || ''
   const boards = activeCat === 'motherboards'
-  const lgp = activeCat === 'lgp'
   const tvs = activeCat === 'televisions'
   const message = [
     tvs ? t.tvMessage : boards ? t.boardMessage : t.inquiry,
@@ -212,7 +211,7 @@ export function Products() {
 
   return (
     <>
-      <PageTitle title={boards ? t.motherboards : lgp ? t.lgp : tvs ? t.televisions : t.products} />
+      <PageTitle title={boards ? t.motherboards : tvs ? t.televisions : t.products} />
       <div className="wrap section">
         <div className="category-chips" role="group" aria-label={t.categories}>
           <button
@@ -370,7 +369,6 @@ export function Detail() {
               )}
             </strong>
             <Price item={product} />
-            {product.category === 'lgp' && <p className="kit-note">{t.kit}</p>}
             {isSampleTV && <p className="kit-note">{t.tvCondition}</p>}
             {isSampleBoard && <p className="kit-note">{t.boardBadge}</p>}
             <p>{product.description[lang]}</p>
@@ -411,7 +409,7 @@ export function Detail() {
               </div>
             </div>
             <div className="detail-actions">
-              {!product.example && (
+              {!isSampleTV && (
                 <button
                   type="button"
                   className="btn primary"
@@ -424,7 +422,7 @@ export function Detail() {
                   {t.addToCart}
                 </button>
               )}
-              <Chat message={message} variant={product.example ? 'primary' : 'secondary'}>
+              <Chat message={message} variant={isSampleTV ? 'primary' : 'secondary'}>
                 {isSampleTV ? t.askTV : isSampleBoard ? t.askBoard : t.askItem}
               </Chat>
             </div>

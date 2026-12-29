@@ -233,9 +233,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             <div id="shop-search" hidden={!searching}>
               <SearchBar />
               <div className="shortcuts">
-                <Link to="/products?category=lgp">{t.lgp}</Link>
-                <Link to="/products?category=motherboards">{t.motherboards}</Link>
                 <Link to="/products?category=televisions">{t.televisions}</Link>
+                <Link to="/products?category=motherboards">{t.motherboards}</Link>
               </div>
             </div>
             <NavLink

@@ -20,27 +20,15 @@
       "source": "https://www.electrolembarki.ma/collections/led-lg",
       "count": 29,
       "reason": "Backlight category excluded by request"
-    }
-  ],
-  "categories": [
+    },
     {
       "title": "LGP",
       "source": "https://www.electrolembarki.ma/collections/lgp-panels",
-      "products": [
-        "lgp-65ru-nu",
-        "lgp-65nano",
-        "lgp-65au8000",
-        "lgp-58nu",
-        "lgp-55nu-ru",
-        "lgp-55ku7975",
-        "lgp-55js9990",
-        "lgp-55au8000-55bu8000",
-        "lgp-50nu-ru",
-        "lgp-49ru-nu",
-        "lgp-49ku7",
-        "lgp-43ru-nu"
-      ]
-    },
+      "count": 12,
+      "reason": "LGP category excluded by request"
+    }
+  ],
+  "categories": [
     {
       "title": "carte mere",
       "source": "https://www.electrolembarki.ma/collections/carte-mere",

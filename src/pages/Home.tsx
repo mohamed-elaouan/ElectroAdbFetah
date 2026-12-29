@@ -5,7 +5,6 @@ import {
   Store,
   Headset,
   Info,
-  Layers,
   LayoutGrid,
   MapPin,
   Microchip,
@@ -13,6 +12,7 @@ import {
   ScanSearch,
   ShieldCheck,
   Truck,
+  Tv,
   Wrench,
 } from 'lucide-react'
 import { useLang } from '../i18n'
@@ -43,16 +43,16 @@ export function BoardCard() {
   )
 }
 
-export function LgpCard() {
+export function TvCard() {
   const { t } = useLang()
   return (
-    <article className="feature lgp">
-      <img src="/images/lgp-panel.svg" alt="" loading="lazy" />
+    <article className="feature tv-cat">
+      <img src="/images/tv-0.webp" alt="" loading="lazy" />
       <div>
-        <Layers />
-        <h2>{t.lgp}</h2>
-        <p>{t.lgpInfo}</p>
-        <Link className="text-link" to="/products?category=lgp">
+        <Tv />
+        <h2>{t.televisions}</h2>
+        <p>{t.tvInfo}</p>
+        <Link className="text-link" to="/products?category=televisions">
           {t.viewCategory}
         </Link>
       </div>
@@ -68,7 +68,7 @@ export function Categories() {
       <div className="wrap section">
         <BrandDirectory />
         <div className="duo">
-          <LgpCard />
+          <TvCard />
           <BoardCard />
         </div>
         <div className="mt-8">
@@ -157,7 +157,7 @@ export default function Home() {
   const { t, lang } = useLang()
   const benefits = [
     { icon: Truck, title: t.truck, text: t.truckHint, path: '/delivery' },
-    { icon: ScanSearch, title: t.match, text: t.matchHint, path: '/products?category=lgp' },
+    { icon: ScanSearch, title: t.match, text: t.matchHint, path: '/products?category=motherboards' },
     { icon: ClipboardCheck, title: t.payment, text: t.paymentHint, path: '/how-to-order' },
     { icon: Headset, title: t.support, text: t.supportHint, path: '/contact' },
   ]
@@ -220,7 +220,7 @@ export default function Home() {
           <Link to="/categories">{t.categories}</Link>
         </div>
         <div className="duo">
-          <LgpCard />
+          <TvCard />
           <BoardCard />
         </div>
         <ProductGrid title={t.sampleBoards} note={t.sampleBoardNote} items={exampleBoards} />

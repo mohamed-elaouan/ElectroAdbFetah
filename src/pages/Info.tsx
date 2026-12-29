@@ -30,7 +30,6 @@ export default function Info({ page }: { page: InfoPage }) {
     [t.qTvs, t.tvsFaq],
     [t.qModel, t.helpText],
     [t.qMatch, t.matchText],
-    [t.qKit, t.kitText],
     [t.qOrder, t.bulkText],
     [t.qPayment, t.paymentText],
     [t.qDelivery, t.shippingText],

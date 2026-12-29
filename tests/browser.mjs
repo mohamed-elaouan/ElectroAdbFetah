@@ -108,8 +108,8 @@ try {
           examples.length + demoBoards.length + inventory.length,
         )
         assert.equal(await page.locator('.product .sample-tag').count(), examples.length)
-        await page.locator('.filters select').first().selectOption('lgp')
-        await page.waitForFunction(() => document.querySelectorAll('.product').length === 12)
+        await page.locator('.filters select').first().selectOption('motherboards')
+        await page.waitForFunction((n) => document.querySelectorAll('.product').length === n, demoBoards.length)
         assert.equal(await page.locator('.product .price strong').first().innerText(), copy.price)
         await page.locator('.filters select').first().selectOption('televisions')
         await page.waitForURL(/category=televisions/)
@@ -191,8 +191,8 @@ try {
       }
     }
 
-    // Test Add to Cart -> Cart -> WhatsApp order -> Remove
-    await page.goto(origin + 'products/lgp-65ru-nu')
+    // Test Add to Cart -> Cart -> WhatsApp order -> Remove (using a sample motherboard)
+    await page.goto(origin + 'products/demo-board-samsung-bn41')
     await page.locator('.detail input').fill('2')
     await page.locator('.detail button.primary').click()
     await page.locator('.added-note').waitFor()
@@ -204,7 +204,7 @@ try {
     const orderUrl = new URL(await page.locator('.cart-summary a.btn').getAttribute('href'))
     assert.equal(orderUrl.pathname, '/212693401444')
     const text = orderUrl.searchParams.get('text')
-    assert.ok(text.includes('65RU/NU') && text.includes('× 2') && text.includes('Beni Mellal') && text.includes('Test note'))
+    assert.ok(text.includes('BN41-02756B') && text.includes('× 2') && text.includes('Beni Mellal') && text.includes('Test note'))
     await page.locator('.cart-remove').click()
     await page.locator('.empty').waitFor()
 
