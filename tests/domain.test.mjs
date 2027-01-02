@@ -7,7 +7,7 @@ const products = JSON.parse(readFileSync('src/products.json', 'utf8'))
 const sampleBoards = JSON.parse(readFileSync('src/sample-boards.json', 'utf8'))
 const sampleTvs = JSON.parse(readFileSync('src/sample-tvs.json', 'utf8'))
 
-test('locale coverage, rename, removal of home-repair/wholesale/LGP keys, and order draft encoding', () => {
+test('locale coverage, phone numbers, removal of prices/new-products/LGP/wholesale, and order draft encoding', () => {
   const read = (lang) => JSON.parse(readFileSync('src/locales/' + lang + '.json', 'utf8'))
   const forbiddenKeys = [
     'repair',
@@ -19,7 +19,19 @@ test('locale coverage, rename, removal of home-repair/wholesale/LGP keys, and or
     'qVisit',
     'lgp',
     'lgpInfo',
+    'latest',
+    'newest',
+    'sort',
+    'asc',
+    'desc',
+    'examplePrice',
+    'subtotal',
+    'subtotalHint',
   ]
+  assert.deepEqual(business.phones, [
+    { phone: '212693401444', display: '+212 693 401 444' },
+    { phone: '212668641129', display: '+212 668 641 129' },
+  ])
   const sampleBoardProduct = {
     slug: sampleBoards[0].slug,
     category: 'motherboards',
@@ -46,7 +58,8 @@ test('locale coverage, rename, removal of home-repair/wholesale/LGP keys, and or
     const serialized = JSON.stringify(t)
     assert.equal(serialized.includes('ElectroFetah'), false)
     assert.equal(serialized.includes('إلكترو فتاح'), false)
-    assert.equal(/جملة|en gros|wholesale|\blgp\b/i.test(serialized), false)
+    assert.equal(serialized.includes('624404981'), false)
+    assert.equal(/جملة|en gros|wholesale|\blgp\b|جديد أو مستعمل|neufs? ou d’occasion|new or used/i.test(serialized), false)
 
     const sampleLine = { product: sampleBoardProduct, quantity: 2 }
     const draft = orderMessage([sampleLine], 'Beni Mellal', '', lang, t)
@@ -54,26 +67,25 @@ test('locale coverage, rename, removal of home-repair/wholesale/LGP keys, and or
     assert.equal(url.origin + url.pathname, 'https://wa.me/212693401444')
     assert.equal(url.searchParams.get('text'), draft)
     const altUrl = new URL(whatsapp(draft, business.phones[1].phone))
-    assert.equal(altUrl.origin + altUrl.pathname, 'https://wa.me/212624404981')
+    assert.equal(altUrl.origin + altUrl.pathname, 'https://wa.me/212668641129')
     assert.ok(draft.includes(sampleBoards[0].reference))
     assert.ok(draft.includes('× 2'))
     assert.ok(draft.includes('Beni Mellal'))
     assert.equal(draft.includes(t.notes + ':'), false)
+    assert.equal(draft.includes('MAD'), false)
 
     const withNotes = orderMessage([sampleLine], 'Casablanca', 'Urgent & fragile', lang, t)
     assert.ok(withNotes.includes(t.notes + ': Urgent & fragile'))
   }
 })
 
-test('catalog excludes LGP/backlight, hides board prices, and keeps 30%-reduced TV prices', () => {
+test('catalog excludes LGP/backlight and omits all prices across TVs and motherboards', () => {
   assert.deepEqual([...categories], ['televisions', 'motherboards'])
   assert.equal(products.length, 0)
   assert.equal(sampleBoards.length, 6)
+  assert.equal(sampleTvs.length, 12)
   assert.ok(sampleBoards.every((p) => p.priceMAD === null))
-  assert.deepEqual(
-    sampleTvs.map((p) => p.priceMAD),
-    [3145, 4755, 2445, 1745, 1535, 1045, 5245, 3705, 2725, 4545, 2025, 975],
-  )
+  assert.ok(sampleTvs.every((p) => p.priceMAD === null))
 })
 
 test('isolated search and filter fixtures', () => {
@@ -82,19 +94,17 @@ test('isolated search and filter fixtures', () => {
     brand: 'Fixture',
     name: { en: 'Board', fr: 'Carte mère', ar: 'اللوحة الأم' },
     reference: 'TEST-20',
-    priceMAD: 20,
+    priceMAD: null,
     added: '2026-04-03',
   }
   const items = [
     sample,
-    { ...sample, brand: 'Sample', priceMAD: 40, reference: 'TEST-21', added: '2026-05-03' },
-    { ...sample, reference: 'TEST-22', priceMAD: null, added: '2026-06-03' },
+    { ...sample, brand: 'Sample', reference: 'TEST-21', added: '2026-05-03' },
+    { ...sample, reference: 'TEST-22', added: '2026-06-03' },
   ]
-  const filter = (q) => filterProducts(items, new URLSearchParams(q), 'ar').map((p) => p.priceMAD)
-  assert.deepEqual(filter('q=carte+mere'), [null, 40, 20])
-  assert.deepEqual(filter('q=لوحة&brand=Sample&category=motherboards'), [40])
-  assert.deepEqual(filter('q=Test20'), [20])
-  assert.deepEqual(filter('q=fixture&sort=asc'), [20, null])
-  assert.deepEqual(filter('sort=desc'), [40, 20, null])
+  const filter = (q) => filterProducts(items, new URLSearchParams(q), 'ar').map((p) => p.reference)
+  assert.deepEqual(filter('q=carte+mere'), ['TEST-22', 'TEST-21', 'TEST-20'])
+  assert.deepEqual(filter('q=لوحة&brand=Sample&category=motherboards'), ['TEST-21'])
+  assert.deepEqual(filter('q=Test20'), ['TEST-20'])
   assert.deepEqual(filter('q=absent'), [])
 })

@@ -23,9 +23,9 @@ export const exampleBoards: Product[] = demoBoards.map(
       en: brand + ' Motherboard ' + reference,
     },
     description: {
-      ar: 'مثال توضيحي للوحة أم ' + brand + '. أرسل موديل تلفازك وصورة اللوحة الأصلية عبر واتساب للتحقق من التوافق والتوفر والسعر.',
-      fr: 'Exemple de carte mère ' + brand + '. Envoyez le modèle du téléviseur et une photo de la carte d’origine sur WhatsApp pour confirmer la compatibilité, le stock et le prix.',
-      en: 'Example ' + brand + ' TV motherboard. Send your TV model and a photo of the original board on WhatsApp to confirm compatibility, stock and price.',
+      ar: 'مثال توضيحي للوحة أم ' + brand + ' مستعملة ومفحوصة. أرسل موديل تلفازك وصورة اللوحة الأصلية عبر واتساب للتحقق من التوافق والتوفر.',
+      fr: 'Exemple de carte mère ' + brand + ' d’occasion vérifiée. Envoyez le modèle du téléviseur et une photo de la carte d’origine sur WhatsApp pour confirmer la compatibilité et la disponibilité.',
+      en: 'Example tested used ' + brand + ' TV motherboard. Send your TV model and a photo of the original board on WhatsApp to confirm compatibility and availability.',
     },
     specifications: [
       {
@@ -39,6 +39,10 @@ export const exampleBoards: Product[] = demoBoards.map(
       {
         label: { ar: 'أحجام الشاشة', fr: 'Tailles d’écran', en: 'Screen sizes' },
         value: { ar: sizes, fr: sizes, en: sizes },
+      },
+      {
+        label: { ar: 'الحالة', fr: 'État', en: 'Condition' },
+        value: { ar: 'مستعمل ومفحوص', fr: 'Occasion vérifiée', en: 'Used & tested' },
       },
     ],
   }),
@@ -61,9 +65,9 @@ export const examples: Product[] = demos.map(({ slug, brand, inches, resolution,
     en: brand + ' ' + inches + '-inch TV',
   },
   description: {
-    ar: 'مثال توضيحي بسعر افتراضي. تتوفر أجهزة التلفاز لدينا جديدة أو مستعملة حسب المخزون. تواصل معنا للتحقق من الموديلات المتوفرة وحالتها وأسعارها الفعلية.',
-    fr: 'Exemple à prix fictif. Nos téléviseurs peuvent être neufs ou d’occasion selon le stock. Contactez-nous pour connaître les modèles disponibles, leur état et leurs prix réels.',
-    en: 'This TV and its price are examples. Our TVs are available new or used depending on stock. Contact us for current models, condition and actual prices.',
+    ar: 'مثال توضيحي لتلفاز مستعمل ومفحوص في ورشتنا. لا نبيع منتجات جديدة. تواصل معنا عبر واتساب للتحقق من الموديلات المتوفرة حالياً.',
+    fr: 'Exemple de téléviseur d’occasion vérifié dans notre atelier. Nous ne vendons pas de produits neufs. Contactez-nous sur WhatsApp pour connaître les modèles disponibles.',
+    en: 'Example used TV tested in our workshop. We do not sell new products. Contact us on WhatsApp to check currently available models.',
   },
   specifications: [
     {
@@ -76,7 +80,7 @@ export const examples: Product[] = demos.map(({ slug, brand, inches, resolution,
     },
     {
       label: { ar: 'الحالة', fr: 'État', en: 'Condition' },
-      value: { ar: 'جديد أو مستعمل', fr: 'Neuf ou d’occasion', en: 'New or used' },
+      value: { ar: 'مستعمل ومفحوص', fr: 'Occasion vérifiée', en: 'Used & tested' },
     },
   ],
 }))

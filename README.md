@@ -1,6 +1,6 @@
 # ElectroAbdFetah
 
-Arabic-first TV and electrical appliance repair shop & TV spare parts storefront in Beni Mellal, with nationwide parts delivery across Morocco and store pickup. Repairs are carried out in the shop on Rue Al Baroudi (no home repair visits). The static frontend lets customers browse parts and examples, build a cart, and generate WhatsApp order or repair inquiry drafts. Customers send the drafts themselves. Delivery, stock, and final totals require confirmation by the shop.
+Arabic-first TV and electrical appliance repair shop & used TV / spare parts storefront in Beni Mellal, with nationwide parts delivery across Morocco and store pickup. Repairs are carried out in the shop on Rue Al Baroudi (no home repair visits). All TVs and spare parts offered are used and workshop-tested (no new products, and no prices are listed on the website). The static frontend lets customers browse examples, build a cart, and generate WhatsApp order or repair inquiry drafts. Customers send the drafts themselves. Delivery, stock, and final totals require confirmation by the shop.
 
 ## Development
 
@@ -22,6 +22,6 @@ The extraction snapshot in [data/reference.json](data/reference.json) records th
 
 ## Example TVs and location
 
-The twelve illustrative TV listings are separate from verified stock in `src/sample-tvs.json`. All use generated product illustrations and example prices. Each brand link filters the catalog. To retire examples, set the file to an empty array, then rebuild. Replace examples with verified products in `src/products.json` when inventory becomes available.
+The twelve illustrative used TV listings are separate from verified stock in `src/sample-tvs.json`. All use generated product illustrations and omit prices. Each brand link filters the catalog. To retire examples, set the file to an empty array, then rebuild. Replace examples with verified used products in `src/products.json` when inventory becomes available.
 
 The original storefront photograph is in `public/images/storefront.png`. The shared Google Maps link in `src/domain.ts` points to 32.3384113, -6.3552824.

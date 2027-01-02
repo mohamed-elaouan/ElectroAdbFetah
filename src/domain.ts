@@ -5,7 +5,7 @@ export const business = {
   phone: '212693401444',
   phones: [
     { phone: '212693401444', display: '+212 693 401 444' },
-    { phone: '212624404981', display: '+212 624 404 981' },
+    { phone: '212668641129', display: '+212 668 641 129' },
   ],
   map: 'https://maps.app.goo.gl/rqGY6bpxyzchVYwA9',
   coordinates: '32.3384113,-6.3552824',
@@ -93,26 +93,16 @@ export function orderMessage(
     quantity: string
     city: string
     notes: string
-    subtotal: string
   },
 ) {
-  const itemsText = lines.map(({ product, quantity }) => {
-    const parts = [
-      '- ' + product.name[lang],
-      '(' + copy.reference + ': ' + product.reference + ')',
-      '× ' + quantity,
-    ]
-    if (product.priceMAD !== null && !product.example) {
-      parts.push('— ' + formatMAD(product.priceMAD * quantity, lang))
-    }
-    return parts.join(' ')
-  })
-  const priced = lines.filter((l) => l.product.priceMAD !== null && !l.product.example)
-  const total = priced.reduce((sum, l) => sum + (l.product.priceMAD || 0) * l.quantity, 0)
+  const itemsText = lines.map(({ product, quantity }) =>
+    ['- ' + product.name[lang], '(' + copy.reference + ': ' + product.reference + ')', '× ' + quantity].join(
+      ' ',
+    ),
+  )
   return [
     copy.orderIntro,
     ...itemsText,
-    total > 0 && copy.subtotal + ': ' + formatMAD(total, lang),
     city.trim() && copy.city + ': ' + city.trim(),
     notes.trim() && copy.notes + ': ' + notes.trim(),
   ]

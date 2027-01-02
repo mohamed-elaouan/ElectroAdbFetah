@@ -63,7 +63,8 @@ try {
       assert.ok((await page.locator('footer').innerText()).includes('09:00–20:00'))
       assert.ok((await page.locator('footer').innerText()).includes('ElectroAbdFetah'))
       assert.ok((await page.locator('footer').innerText()).includes('+212 693 401 444'))
-      assert.ok((await page.locator('footer').innerText()).includes('+212 624 404 981'))
+      assert.ok((await page.locator('footer').innerText()).includes('+212 668 641 129'))
+      assert.equal((await page.locator('footer').innerText()).includes('624 404 981'), false)
       const urls = await page.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
       assert.ok(
         urls.every(
@@ -73,7 +74,7 @@ try {
               h.startsWith('/') ||
               h.startsWith('#') ||
               h.startsWith('https://wa.me/212693401444?text=') ||
-              h.startsWith('https://wa.me/212624404981?text=')),
+              h.startsWith('https://wa.me/212668641129?text=')),
         ),
       )
       await page.evaluate(() =>
@@ -107,36 +108,36 @@ try {
           await page.locator('.product').count(),
           examples.length + demoBoards.length + inventory.length,
         )
-        assert.equal(await page.locator('.product .sample-tag').count(), examples.length)
+        assert.equal(await page.locator('.product .price').count(), 0)
+        assert.equal(await page.locator('.product .sample-tag').count(), 0)
+        assert.equal(
+          await page.locator('.product .used-tag').count(),
+          examples.length + demoBoards.length + inventory.length,
+        )
         await page.locator('.filters select').first().selectOption('motherboards')
         await page.waitForFunction((n) => document.querySelectorAll('.product').length === n, demoBoards.length)
-        assert.equal(await page.locator('.product .price strong').first().innerText(), copy.price)
         await page.locator('.filters select').first().selectOption('televisions')
-        await page.waitForURL(/category=televisions/)
-        await page.locator('.filters select').last().selectOption('asc')
-        await page.waitForFunction(
-          () => document.querySelector('.product')?.getAttribute('href') === '/products/demo-echolink-32',
-        )
-        // Check a sample motherboard detail page (no price & no "example price" tag)
+        await page.waitForFunction((n) => document.querySelectorAll('.product').length === n, examples.length)
+        // Check a sample motherboard detail page (no prices, used badge present)
         const board = demoBoards[0]
         await page.goto(origin + 'products/' + board.slug)
         await page.locator('.detail').waitFor()
+        assert.equal(await page.locator('.detail .price').count(), 0)
         assert.equal(await page.locator('.detail .sample-tag').count(), 0)
-        assert.equal(await page.locator('.detail .price strong').innerText(), copy.price)
         const boardMsg = new URL(await page.locator('.detail a.btn').getAttribute('href')).searchParams.get(
           'text',
         )
         assert.ok(boardMsg.includes(copy.boardMessage) && boardMsg.includes(board.reference))
-        // Check a sample TV detail page
+        // Check a sample TV detail page (no prices, used condition badge present)
         const tv = examples[0]
         await page.goto(origin + 'products/' + tv.slug)
         await page.locator('.detail').waitFor()
-        assert.equal(await page.locator('.detail .sample-tag').innerText(), copy.examplePrice)
+        assert.equal(await page.locator('.detail .price').count(), 0)
+        assert.equal(await page.locator('.detail .kit-note').innerText(), copy.tvCondition)
         const message = new URL(await page.locator('.detail a.btn').getAttribute('href')).searchParams.get(
           'text',
         )
         assert.ok(message.includes(copy.tvMessage) && message.includes(tv.brand))
-        assert.ok(!message.includes(String(tv.priceMAD)))
       }
       if (path === '') {
         assert.equal(await page.locator('nav a.active').getAttribute('href'), '/')
@@ -256,11 +257,6 @@ try {
   await page.goto(origin)
   await page.locator('a.product').first().waitFor()
   await page.goto(origin + 'products')
-  await page.locator('.filters select').last().selectOption('asc')
-  await page.waitForFunction(
-    () => document.querySelector('.product')?.getAttribute('href') === '/products/other',
-  )
-  assert.equal(await page.locator('.product').first().getAttribute('href'), '/products/other')
   await page.locator('.filters select').nth(1).selectOption('Fixture')
   await page.waitForFunction(() => document.querySelectorAll('.product').length === 1)
   await page.locator('a.product').click()

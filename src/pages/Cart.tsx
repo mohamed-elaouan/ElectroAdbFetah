@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { useCart } from '../cart'
 import { useLang } from '../i18n'
-import { formatMAD, orderMessage } from '../domain'
+import { orderMessage } from '../domain'
 import { Chat, PageTitle } from '../components/Shared'
 
 export default function Cart() {
@@ -12,8 +12,6 @@ export default function Cart() {
   const [city, setCity] = useState('')
   const [notes, setNotes] = useState('')
 
-  const priced = lines.filter((l) => l.product.priceMAD !== null && !l.product.example)
-  const subtotal = priced.reduce((sum, l) => sum + (l.product.priceMAD || 0) * l.quantity, 0)
   const message = orderMessage(lines, city, notes, lang, t)
 
   return (
@@ -44,11 +42,7 @@ export default function Cart() {
                     <h3>
                       <Link to={'/products/' + product.slug}>{product.name[lang]}</Link>
                     </h3>
-                    <strong className="cart-price">
-                      {product.priceMAD === null || product.example
-                        ? t.price
-                        : formatMAD(product.priceMAD * quantity, lang)}
-                    </strong>
+                    <span className="used-tag">{t.tvCondition}</span>
                   </div>
                   <div className="cart-controls">
                     <div className="qty-stepper compact">
@@ -92,9 +86,8 @@ export default function Cart() {
               </Link>
             </div>
             <aside className="panel cart-summary">
-              <h2>{subtotal > 0 ? t.subtotal : t.payment}</h2>
-              {subtotal > 0 && <strong className="cart-total">{formatMAD(subtotal, lang)}</strong>}
-              <p className="cart-hint">{subtotal > 0 ? t.subtotalHint : t.paymentText}</p>
+              <h2>{t.payment}</h2>
+              <p className="cart-hint">{t.paymentText}</p>
               <div className="field-grid">
                 <label className="wide">
                   <span>{t.city}</span>

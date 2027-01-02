@@ -19,7 +19,6 @@ import { useLang } from '../i18n'
 import { Chat, Meta, PageTitle, StorePhoto, StoreMap, BusinessInfo } from '../components/Shared'
 import { ProductGrid, BrandDirectory } from './Products'
 import { items, examples, exampleBoards } from '../catalog'
-import { filterProducts } from '../domain'
 
 export function BoardCard() {
   const { t } = useLang()
@@ -154,7 +153,7 @@ function InfoCards() {
 }
 
 export default function Home() {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const benefits = [
     { icon: Truck, title: t.truck, text: t.truckHint, path: '/delivery' },
     { icon: ScanSearch, title: t.match, text: t.matchHint, path: '/products?category=motherboards' },
@@ -225,10 +224,6 @@ export default function Home() {
         </div>
         <ProductGrid title={t.sampleBoards} note={t.sampleBoardNote} items={exampleBoards} />
         <ProductGrid title={t.featured} items={items.filter((p) => p.featured).slice(0, 6)} />
-        <ProductGrid
-          title={t.latest}
-          items={filterProducts(items, new URLSearchParams(), lang).slice(0, 6)}
-        />
         <OrderServices />
         <InfoCards />
       </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Check, ChevronDown, Minus, PackageSearch, Plus, ImageOff, ShoppingCart } from 'lucide-react'
-import { categories, filterProducts, formatMAD, type Product } from '../domain'
+import { categories, filterProducts, type Product } from '../domain'
 import { useLang } from '../i18n'
 import { useCart } from '../cart'
 import { Chat, PageTitle, SearchBar } from '../components/Shared'
@@ -39,25 +39,6 @@ function Photo({ src, alt }: { src: string; alt: string }) {
   )
 }
 
-function Price({ item }: { item: Product }) {
-  const { lang, t } = useLang()
-  const hasExamplePrice = Boolean(item.example && item.priceMAD !== null)
-  return (
-    <div className="price">
-      <strong>{item.priceMAD === null ? t.price : formatMAD(item.priceMAD, lang)}</strong>
-      <span className={hasExamplePrice ? 'sample-tag' : undefined}>
-        {hasExamplePrice
-          ? t.examplePrice
-          : item.available === null
-            ? t.check
-            : item.available
-              ? t.available
-              : t.unavailable}
-      </span>
-    </div>
-  )
-}
-
 export function ProductGrid({
   items,
   title,
@@ -84,12 +65,17 @@ export function ProductGrid({
               <p>
                 <bdi>
                   {isSampleTV
-                    ? p.specifications?.[1]?.value[lang] + ' · ' + t.tvCondition
+                    ? p.specifications?.[1]?.value[lang] + ' · ' + p.brand
                     : p.brand + ' · ' + p.reference}
                 </bdi>
               </p>
               <h3>{p.name[lang]}</h3>
-              <Price item={p} />
+              <div className="card-meta">
+                <span className="used-tag">{t.tvCondition}</span>
+                {p.available !== null && (
+                  <span className="avail-note">{p.available ? t.available : t.unavailable}</span>
+                )}
+              </div>
               <span className="text-link">{t.details}</span>
             </Link>
           )
@@ -239,11 +225,6 @@ export function Products() {
             ...categories.map((c) => [c, t[c]]),
           ])}
           {filter('brand', t.brand, [['', t.allBrands], ...brands.map((b) => [b, b])])}
-          {filter('sort', t.sort, [
-            ['', t.newest],
-            ['asc', t.asc],
-            ['desc', t.desc],
-          ])}
         </div>
         <div className="filter-meta">
           <span className="results-count">
@@ -368,9 +349,12 @@ export function Detail() {
                 </>
               )}
             </strong>
-            <Price item={product} />
-            {isSampleTV && <p className="kit-note">{t.tvCondition}</p>}
-            {isSampleBoard && <p className="kit-note">{t.boardBadge}</p>}
+            <div className="detail-badges">
+              <span className="kit-note">{isSampleBoard ? t.boardBadge : t.tvCondition}</span>
+              {product.available !== null && (
+                <span className="avail-note">{product.available ? t.available : t.unavailable}</span>
+              )}
+            </div>
             <p>{product.description[lang]}</p>
             {!!product.specifications?.length && (
               <>
