@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import {
+  Ban,
   Check,
   ClipboardCheck,
+  Cpu,
   Store,
   Headset,
   Info,
@@ -13,7 +15,9 @@ import {
   ShieldCheck,
   Truck,
   Tv,
+  Wifi,
   Wrench,
+  Zap,
 } from 'lucide-react'
 import { useLang } from '../i18n'
 import { Chat, Meta, PageTitle, StorePhoto, StoreMap, BusinessInfo } from '../components/Shared'
@@ -88,6 +92,41 @@ export function Help() {
       <p>{t.helpText}</p>
       <Chat message={t.inquiry} />
     </div>
+  )
+}
+
+function RepairSpecialties() {
+  const { t } = useLang()
+  const specialties = [
+    { icon: Tv, title: t.specElecT, text: t.specElec },
+    { icon: Zap, title: t.specApplianceT, text: t.specAppliance },
+    { icon: Cpu, title: t.specDigitalT, text: t.specDigital },
+    { icon: Wifi, title: t.specSmartT, text: t.specSmart },
+  ]
+  return (
+    <section className="repair-scope">
+      <div className="section-heading">
+        <h2>{t.repairScopeTitle}</h2>
+        <Chat message={t.repairMessage} variant="secondary">
+          {t.repairCta}
+        </Chat>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {specialties.map(({ icon: Icon, title, text }) => (
+          <article className="panel specialty-card" key={title}>
+            <div className="specialty-icon">
+              <Icon size={24} />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+      <p className="scope-note">
+        <Ban size={19} />
+        <span>{t.noPhonesNote}</span>
+      </p>
+    </section>
   )
 }
 
@@ -211,6 +250,7 @@ export default function Home() {
       </div>
       <div className="wrap section">
         <ProductGrid title={t.sampleTVs} note={t.sampleNote} items={examples} />
+        <RepairSpecialties />
         <div className="mt-14">
           <BrandDirectory />
         </div>

@@ -1,6 +1,6 @@
 # ElectroAbdFetah
 
-Arabic-first TV and electrical appliance repair shop & used TV / spare parts storefront in Beni Mellal, with nationwide parts delivery across Morocco and store pickup. Repairs are carried out in the shop on Rue Al Baroudi (no home repair visits). All TVs and spare parts offered are used and workshop-tested (no new products, and no prices are listed on the website). The static frontend lets customers browse examples, build a cart, and generate WhatsApp order or repair inquiry drafts. Customers send the drafts themselves. Delivery, stock, and final totals require confirmation by the shop.
+Arabic-first electronics, electrical, digital & smart home repair workshop (larger tech & home equipment — no phones or tablets) and used TV / motherboard storefront in Beni Mellal, with nationwide parts delivery across Morocco and store pickup. Repairs are carried out in the shop on Rue Al Baroudi (no home repair visits). All TVs and spare parts offered are used and workshop-tested (no new products, and no prices are listed on the website). The static frontend lets customers browse examples, build a cart, and generate WhatsApp order or repair inquiry drafts. Customers send the drafts themselves. Delivery, stock, and final totals require confirmation by the shop.
 
 ## Development
 

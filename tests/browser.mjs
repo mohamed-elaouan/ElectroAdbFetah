@@ -147,6 +147,8 @@ try {
         assert.ok(await page.locator('.head input').isHidden())
         const expectedBrands = new Set([...examples, ...demoBoards, ...inventory].map((p) => p.brand)).size
         assert.equal(await page.locator('.brand-links a').count(), expectedBrands)
+        assert.equal(await page.locator('.specialty-card').count(), 4)
+        assert.ok((await page.locator('.scope-note').innerText()).includes(copy.noPhonesNote))
         assert.equal(await page.locator('.info-card').count(), 4)
         assert.equal(await page.title(), copy.parts + ' ' + copy.homeSecond + ' | ElectroAbdFetah')
         assert.ok((await page.locator('.orders').innerText()).includes(copy.pickup))
@@ -188,7 +190,7 @@ try {
       if (path === 'faq') {
         await page.locator('summary').first().click()
         assert.equal(await page.locator('details[open]').count(), 1)
-        assert.ok((await page.locator('details[open]').innerText()).includes(copy.noRepair))
+        assert.ok((await page.locator('details[open]').innerText()).includes(copy.devicesFaq))
       }
     }
 
