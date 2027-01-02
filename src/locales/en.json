@@ -21,7 +21,7 @@
   "wa": "WhatsApp",
   "chat": "Chat on WhatsApp",
   "hello": "Hello ElectroAbdFetah, I have a question.",
-  "intro": "Workshop specializing in repairing TVs and larger electronic, electrical, digital and smart home equipment in Beni Mellal (no phones or tablets), plus tested used TVs and motherboards delivered across Morocco.",
+  "intro": "Workshop specializing in repairing TVs and larger electronic, electrical, digital and smart home equipment in Beni Mellal, plus tested used TVs and motherboards delivered across Morocco.",
   "explore": "Explore products",
   "match": "Parts matching",
   "matchHint": "Based on your TV model",
@@ -67,8 +67,8 @@
   "brand": "TV brand",
   "model": "TV model",
   "required": "This field is required",
-  "aboutText": "ElectroAbdFetah is a repair workshop on Rue Al Baroudi in Beni Mellal specializing in electronic, electrical, digital and smart home machines and larger tech equipment (TVs, home appliances and connected systems—excluding phones and tablets). Bring your device to the shop for diagnosis and repair. We also offer used, workshop-tested TVs and motherboards only (no new products), with nationwide delivery or store pickup. We do not offer home visits.",
-  "contactText": "To repair an electronic, electrical, digital or smart home device (excluding phones and tablets), or to request a used part, message us on WhatsApp during opening hours or bring your device to our shop on Rue Al Baroudi.",
+  "aboutText": "ElectroAbdFetah is a repair workshop on Rue Al Baroudi in Beni Mellal specializing in electronic, electrical, digital and smart home machines and larger tech equipment (TVs, home appliances and connected systems). Bring your device to the shop for diagnosis and repair. We also offer used, workshop-tested TVs and motherboards only (no new products), with nationwide delivery or store pickup. We do not offer home visits.",
+  "contactText": "To repair an electronic, electrical, digital or smart home device, or to request a used part, message us on WhatsApp during opening hours or bring your device to our shop on Rue Al Baroudi.",
   "shippingText": "We deliver to all cities in Morocco. Send the reference, quantity and your city. Delivery cost and timing depend on your city or region, and we confirm them with the final total on WhatsApp before you pay. Please do not send any money before we confirm stock and the total including delivery.",
   "returnsText": "Parts are covered by a 1-week commercial warranty from the day you receive them, for manufacturing defects only, provided the part has not been modified or installed incorrectly. Warranty claims are handled by replacement; we do not offer refunds, without prejudice to your legal rights. To report a defect, contact us on WhatsApp within the warranty period with the part reference, proof of order, photos and a short description. Please do not send the part back before we agree on the next steps.",
   "qModel": "Where can I find my TV model?",
@@ -155,7 +155,7 @@
   "repairCta": "Request a repair",
   "repairMessage": "Hello ElectroAbdFetah, I have a faulty device (TV / electronic / electrical / digital / smart home). Type and model: … Problem: …",
   "repairTitle": "Repair in our shop",
-  "repairText": "Faulty TV or electronic, electrical, digital or smart home machine? Describe the issue on WhatsApp, then bring it to our shop on Rue Al Baroudi (we do not repair phones or tablets).",
+  "repairText": "Faulty TV or electronic, electrical, digital or smart home machine? Describe the issue on WhatsApp, then bring it to our shop on Rue Al Baroudi for diagnosis and repair.",
   "repairScopeTitle": "Equipment we repair in our workshop",
   "specElecT": "Electronics & TVs",
   "specElec": "LED, Smart & 4K TVs, monitors, receivers, audio systems and electronic boards.",
@@ -165,7 +165,6 @@
   "specDigital": "Digital hardware, power supplies, control units and larger tech devices.",
   "specSmartT": "Smart home equipment",
   "specSmart": "Connected home devices, smart modules and modern home tech systems.",
-  "noPhonesNote": "Note: we repair larger tech and home equipment in our workshop only — no home visits, and we do not repair phones or tablets.",
-  "qDevices": "What devices do you repair? Do you fix phones or tablets?",
-  "devicesFaq": "We specialize in in-workshop repair for TVs and larger electronic, electrical, digital and smart home equipment. We do not repair mobile phones or tablets."
+  "qDevices": "What devices do you repair in your workshop?",
+  "devicesFaq": "We specialize in in-workshop repair for TVs and medium or large electronic, electrical, digital and smart home equipment."
 }

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Ban, ChevronDown, FileText, ShieldCheck, Truck } from 'lucide-react'
+import { ChevronDown, FileText, ShieldCheck, Truck } from 'lucide-react'
 import { business, whatsapp } from '../domain'
 import { useLang } from '../i18n'
 import { BusinessInfo, Chat, PageTitle, StorePhoto, StoreMap, WhatsAppIcon } from '../components/Shared'
@@ -76,12 +76,6 @@ export default function Info({ page }: { page: InfoPage }) {
                   {text}
                 </p>
               ))}
-              {page === 'about' && (
-                <p className="scope-note mt-6">
-                  <Ban size={19} />
-                  <span>{t.noPhonesNote}</span>
-                </p>
-              )}
               {page === 'delivery' && (
                 <>
                   <h2 className="mt-8 mb-3" id="pickup">

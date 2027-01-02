@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import {
-  Ban,
   Check,
   ClipboardCheck,
   Cpu,
@@ -122,10 +121,6 @@ function RepairSpecialties() {
           </article>
         ))}
       </div>
-      <p className="scope-note">
-        <Ban size={19} />
-        <span>{t.noPhonesNote}</span>
-      </p>
     </section>
   )
 }

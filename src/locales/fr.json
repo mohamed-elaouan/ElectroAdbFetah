@@ -21,7 +21,7 @@
   "wa": "WhatsApp",
   "chat": "Écrire sur WhatsApp",
   "hello": "Bonjour ElectroAbdFetah, j’aimerais vous poser une question.",
-  "intro": "Atelier spécialisé dans la réparation de téléviseurs, appareils électroniques, électriques, numériques et maison connectée à Béni Mellal (hors téléphones et tablettes), avec téléviseurs et cartes mères d’occasion vérifiés livrés partout au Maroc.",
+  "intro": "Atelier spécialisé dans la réparation de téléviseurs, appareils électroniques, électriques, numériques et maison connectée à Béni Mellal, avec téléviseurs et cartes mères d’occasion vérifiés livrés partout au Maroc.",
   "explore": "Voir les produits",
   "match": "Compatibilité",
   "matchHint": "Selon le modèle du téléviseur",
@@ -67,8 +67,8 @@
   "brand": "Marque du téléviseur",
   "model": "Modèle du téléviseur",
   "required": "Ce champ est obligatoire",
-  "aboutText": "ElectroAbdFetah est un atelier spécialisé dans la réparation d’équipements électroniques, électriques, numériques et de maison connectée (téléviseurs, appareils électroménagers et grands équipements tech — hors téléphones et tablettes), situé rue Al Baroudi à Béni Mellal. Apportez votre appareil au magasin pour le diagnostic et la réparation. Nous proposons aussi des téléviseurs et cartes mères d’occasion vérifiés uniquement (aucun produit neuf), livrés partout au Maroc ou retirés en magasin. Aucun déplacement à domicile.",
-  "contactText": "Pour réparer un appareil électronique, électrique, numérique ou de maison connectée (hors téléphones et tablettes), ou demander une pièce d’occasion, écrivez-nous sur WhatsApp ou apportez votre appareil à notre atelier rue Al Baroudi.",
+  "aboutText": "ElectroAbdFetah est un atelier spécialisé dans la réparation d’équipements électroniques, électriques, numériques et de maison connectée (téléviseurs, appareils électroménagers et grands équipements tech), situé rue Al Baroudi à Béni Mellal. Apportez votre appareil au magasin pour le diagnostic et la réparation. Nous proposons aussi des téléviseurs et cartes mères d’occasion vérifiés uniquement (aucun produit neuf), livrés partout au Maroc ou retirés en magasin. Aucun déplacement à domicile.",
+  "contactText": "Pour réparer un appareil électronique, électrique, numérique ou de maison connectée, ou demander une pièce d’occasion, écrivez-nous sur WhatsApp ou apportez votre appareil à notre atelier rue Al Baroudi.",
   "shippingText": "Nous livrons dans toutes les villes du Maroc. Envoyez la référence, la quantité et votre ville. Les frais et le délai dépendent de votre ville ou région ; nous les confirmons avec le total final sur WhatsApp avant le paiement. N’envoyez aucun montant avant la confirmation du stock et du total, livraison comprise.",
   "returnsText": "Les pièces bénéficient d’une garantie commerciale d’une semaine à compter de la réception, pour les défauts de fabrication uniquement, à condition que la pièce n’ait pas été modifiée ou mal installée. La garantie s’applique par remplacement ; aucun remboursement, sans préjudice de vos droits légaux. Pour signaler un défaut, contactez-nous sur WhatsApp pendant la période de garantie avec la référence, la preuve de commande, des photos et une courte description. Ne renvoyez pas la pièce avant d’avoir convenu des étapes avec nous.",
   "qModel": "Où trouver le modèle de mon téléviseur ?",
@@ -155,7 +155,7 @@
   "repairCta": "Demander une réparation",
   "repairMessage": "Bonjour ElectroAbdFetah, j’ai un appareil en panne (TV / électronique / électrique / numérique / maison connectée). Type et modèle : … Problème : …",
   "repairTitle": "Réparation en atelier",
-  "repairText": "Téléviseur ou appareil électronique, électrique, numérique ou connecté en panne ? Décrivez le problème sur WhatsApp puis apportez-le à notre atelier rue Al Baroudi (hors téléphones et tablettes).",
+  "repairText": "Téléviseur ou appareil électronique, électrique, numérique ou connecté en panne ? Décrivez le problème sur WhatsApp puis apportez-le à notre atelier rue Al Baroudi pour le diagnostic et la réparation.",
   "repairScopeTitle": "Appareils réparés en atelier",
   "specElecT": "Électronique & téléviseurs",
   "specElec": "Téléviseurs LED, Smart TV et 4K, écrans, récepteurs, systèmes audio et cartes électroniques.",
@@ -165,7 +165,6 @@
   "specDigital": "Appareils numériques, modules de commande, alimentations et équipements tech de grande taille.",
   "specSmartT": "Maison connectée (Smart Home)",
   "specSmart": "Appareils connectés, modules domotiques et équipements technologiques pour la maison.",
-  "noPhonesNote": "Remarque : nous réparons uniquement les équipements moyens et grands en atelier — aucun déplacement à domicile, et nous ne réparons ni téléphones ni tablettes.",
-  "qDevices": "Quels appareils réparez-vous ? Réparez-vous les téléphones ou tablettes ?",
-  "devicesFaq": "Nous sommes spécialisés dans la réparation en atelier des téléviseurs, machines électroniques, appareils électriques, équipements numériques et appareils de maison connectée (grands et moyens équipements). Nous ne réparons pas les téléphones ni les tablettes."
+  "qDevices": "Quels appareils réparez-vous en atelier ?",
+  "devicesFaq": "Nous sommes spécialisés dans la réparation en atelier des téléviseurs, machines électroniques, appareils électriques, équipements numériques et appareils de maison connectée (grands et moyens équipements)."
 }

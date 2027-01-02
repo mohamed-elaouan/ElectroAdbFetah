@@ -2707,34 +2707,11 @@ header.scrolled {
   color: var(--muted);
   margin: 0;
 }
-.scope-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 20px;
-  padding: 13px 16px;
-  border-radius: 10px;
-  background: #fff5df;
-  border-inline-start: 4px solid var(--amber);
-  color: #634210;
-  font-weight: 650;
-  font-size: 0.94rem;
-  line-height: 1.6;
-}
-.scope-note svg {
-  color: #a85400;
-  margin-top: 3px;
-  flex-shrink: 0;
-}
 @media (max-width: 680px) {
   .repair-scope {
     margin-top: 38px;
   }
   .repair-scope .section-heading .btn {
     width: 100%;
-  }
-  .scope-note {
-    font-size: 0.88rem;
-    padding: 11px 13px;
   }
 }
